@@ -49,7 +49,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
 
     private string _statusMessage = "";
     private bool _statusIsError;
-    private bool _isConfirmingDelete;
+    private RoleItemViewModel? _pendingDelete;
     private bool _hasLoadErrors;
     private string _loadErrorsText = "";
 
@@ -61,7 +61,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         set
         {
             if (!SetProperty(ref _selectedRole, value)) return;
-            IsConfirmingDelete = false;
+            PendingDelete = null;
             StatusMessage = "";
             RaiseDetails();
         }
@@ -144,7 +144,12 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
     public bool StatusIsError { get => _statusIsError; private set { if (SetProperty(ref _statusIsError, value)) OnPropertyChanged(nameof(StatusBrush)); } }
     public IBrush StatusBrush => StatusIsError ? Palette.Danger : Palette.Success;
 
-    public bool IsConfirmingDelete { get => _isConfirmingDelete; private set => SetProperty(ref _isConfirmingDelete, value); }
+    public RoleItemViewModel? PendingDelete
+    {
+        get => _pendingDelete;
+        private set { if (SetProperty(ref _pendingDelete, value)) OnPropertyChanged(nameof(IsConfirmingDelete)); }
+    }
+    public bool IsConfirmingDelete => PendingDelete != null;
     public bool HasLoadErrors { get => _hasLoadErrors; private set => SetProperty(ref _hasLoadErrors, value); }
     public string LoadErrorsText { get => _loadErrorsText; private set => SetProperty(ref _loadErrorsText, value); }
 
@@ -152,7 +157,6 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
     public ICommand EditCommand { get; }
     public ICommand CancelEditCommand { get; }
     public ICommand SaveCommand { get; }
-    public ICommand DeleteCommand { get; }
     public ICommand ConfirmDeleteCommand { get; }
     public ICommand CancelDeleteCommand { get; }
     public ICommand PreviewCommand { get; }
@@ -171,9 +175,8 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         EditCommand = new RelayCommand(StartEdit);
         CancelEditCommand = new RelayCommand(CancelEdit);
         SaveCommand = new RelayCommand(Save);
-        DeleteCommand = new RelayCommand(() => IsConfirmingDelete = true);
         ConfirmDeleteCommand = new RelayCommand(ConfirmDelete);
-        CancelDeleteCommand = new RelayCommand(() => IsConfirmingDelete = false);
+        CancelDeleteCommand = new RelayCommand(() => PendingDelete = null);
         PreviewCommand = new RelayCommand(Preview);
         OpenPreviewsCommand = new RelayCommand(OpenPreviews);
         ViewResumeCommand = new RelayCommand(ViewResume);
@@ -195,7 +198,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
     {
         if (IsEditing) CancelEdit();
         StatusMessage = "";
-        IsConfirmingDelete = false;
+        PendingDelete = null;
         ReloadRoles(SelectedRole?.FolderPath);
     }
 
@@ -204,7 +207,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         var load = _services.Roles.LoadAll(_services.RolesFolder, _services.Settings.FullName);
         var sent = _services.History.SentEmails();
         _allRoles = load.Roles
-            .Select(role => new RoleItemViewModel(role, role.Recipients.Count(email => !sent.Contains(email)), DeleteRole))
+            .Select(role => new RoleItemViewModel(role, role.Recipients.Count(email => !sent.Contains(email)), item => PendingDelete = item))
             .ToList();
         HasLoadErrors = load.Errors.Count > 0;
         LoadErrorsText = load.Errors.Count == 0
@@ -233,6 +236,35 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         SelectedRole = target;
     }
 
+    public void MoveRole(RoleItemViewModel item, int slot)
+    {
+        int from = Roles.IndexOf(item);
+        if (IsEditing || IsConfirmingDelete || from < 0 || slot < 0 || slot > Roles.Count) return;
+        int to = slot > from ? slot - 1 : slot;
+        if (to == from) return;
+
+        // Move only visible matches, preserving hidden rows in their original slots.
+        var visible = Roles.ToList();
+        visible.RemoveAt(from);
+        visible.Insert(to, item);
+        var matches = Roles.ToHashSet();
+        int i = 0;
+        var ordered = _allRoles.Select(row => matches.Contains(row) ? visible[i++] : row).ToList();
+        try
+        {
+            _services.Roles.SaveOrder(_services.RolesFolder, ordered.Select(row => row.Role.FolderName));
+        }
+        catch (Exception ex)
+        {
+            SetStatus("Could not save role order: " + ex.Message, isError: true);
+            return;
+        }
+        var selection = SelectedRole;
+        _allRoles = ordered;
+        Roles.Move(from, to);
+        SelectedRole = selection;
+    }
+
     private void RaiseDetails()
     {
         Raise(nameof(HasSelection), nameof(ShowDetails), nameof(ShowEmpty), nameof(SelectedTitle), nameof(SelectedSubject),
@@ -254,7 +286,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         EditResumePath = "";
         FormMessage = "";
         StatusMessage = "";
-        IsConfirmingDelete = false;
+        PendingDelete = null;
         IsEditing = true;
     }
 
@@ -272,7 +304,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         EditResumePath = role.ResumeFileName;
         FormMessage = "";
         StatusMessage = "";
-        IsConfirmingDelete = false;
+        PendingDelete = null;
         IsEditing = true;
     }
 
@@ -327,8 +359,9 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
 
     private void ConfirmDelete()
     {
-        if (SelectedRole == null) return;
-        DeleteRole(SelectedRole);
+        if (PendingDelete is not { } item) return;
+        PendingDelete = null;
+        DeleteRole(item);
     }
 
     /// <summary>Deletes a role and removes just that row from the list (no full reload / re-filter).</summary>
@@ -351,7 +384,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         {
             if (IsEditing && string.Equals(_editingFolder, item.FolderPath, StringComparison.OrdinalIgnoreCase))
                 CancelEdit();
-            IsConfirmingDelete = false;
+            PendingDelete = null;
         }
 
         _allRoles.Remove(item);

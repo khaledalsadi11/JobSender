@@ -69,7 +69,40 @@ public sealed class RoleRepository
                 errors.Add($"{Path.GetFileName(folder)}: {ex.Message}");
             }
         }
+        try
+        {
+            string path = OrderFile(rolesFolder);
+            if (File.Exists(path))
+            {
+                var ranks = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                foreach (var name in File.ReadLines(path)) ranks.TryAdd(name, ranks.Count);
+                roles = roles.OrderBy(r => ranks.GetValueOrDefault(r.FolderName, int.MaxValue)).ToList();
+            }
+        }
+        catch (IOException ex) { errors.Add(ex.Message); }
+        catch (UnauthorizedAccessException ex) { errors.Add(ex.Message); }
         return new RoleLoadResult(roles, errors);
+    }
+
+    private static string OrderFile(string folder)
+    {
+        var key = Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder));
+        if (OperatingSystem.IsWindows()) key = key.ToUpperInvariant();
+        var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(key)));
+        return Path.Combine(AppPaths.Root, "RoleOrder", hash + ".txt");
+    }
+
+    public void SaveOrder(string folder, IEnumerable<string> names)
+    {
+        var path = OrderFile(folder);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        string temp = path + "." + Guid.NewGuid() + ".tmp";
+        try
+        {
+            File.WriteAllLines(temp, names);
+            File.Move(temp, path, true);
+        }
+        finally { File.Delete(temp); }
     }
 
     public JobRole LoadRole(string folder, string senderName)

@@ -14,7 +14,7 @@
       <Border Classes="bannerWarn" IsVisible="{Binding ShowSetupBanner}">
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
           <TextBlock Text="{Binding SetupBannerText}" TextWrapping="Wrap" Foreground="#B45309" VerticalAlignment="Center" />
-          <Button Grid.Column="1" Classes="ghost" Content="Open Settings" Command="{Binding OpenSettingsCommand}" />
+          <Button Grid.Column="1" Classes="ghost" Content="{Binding SetupActionLabel}" Command="{Binding SetupAction}" />
         </Grid>
       </Border>
       <Border Classes="bannerWarn" IsVisible="{Binding HasLoadWarning}">

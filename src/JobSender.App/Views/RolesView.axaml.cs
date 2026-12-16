@@ -10,6 +10,7 @@ public partial class RolesView : UserControl
     public RolesView()
     {
         InitializeComponent();
+        EnableSorting();
     }
 
     private async void BrowseCv_Click(object? sender, RoutedEventArgs e)

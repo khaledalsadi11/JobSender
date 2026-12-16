@@ -51,6 +51,8 @@ public sealed class DashboardViewModel : ViewModelBase, IRefreshable
 
     public ObservableCollection<ActivityItem> RecentActivity { get; } = new();
 
+    public string SetupActionLabel => SetupAction == ManageRolesCommand ? "Open Roles" : "Open Settings";
+    public ICommand? SetupAction { get; private set; }
     public ICommand OpenSettingsCommand { get; }
     public ICommand ManageRolesCommand { get; }
     public ICommand StartSendingCommand { get; }
@@ -97,7 +99,9 @@ public sealed class DashboardViewModel : ViewModelBase, IRefreshable
             LoadWarning = "";
         }
 
-        SetupBannerText = BuildSetupHint(settings, load.Roles.Count);
+        (SetupBannerText, SetupAction) = BuildSetupHint(settings, load.Roles.Count);
+        OnPropertyChanged(nameof(SetupAction));
+        OnPropertyChanged(nameof(SetupActionLabel));
         ShowSetupBanner = SetupBannerText.Length > 0;
 
         RecentActivity.Clear();
@@ -113,7 +117,7 @@ public sealed class DashboardViewModel : ViewModelBase, IRefreshable
         HasRecent = RecentActivity.Count > 0;
     }
 
-    private string BuildSetupHint(JobSender.Core.Models.AppSettings settings, int roleCount)
+    private (string Text, ICommand? Action) BuildSetupHint(JobSender.Core.Models.AppSettings settings, int roleCount)
     {
         var missing = new List<string>();
         if (string.IsNullOrWhiteSpace(settings.FullName)) missing.Add("your full name");
@@ -123,10 +127,10 @@ public sealed class DashboardViewModel : ViewModelBase, IRefreshable
         if (!string.IsNullOrWhiteSpace(settings.Email) && !_services.IsEmailVerified)
             missing.Add("email verification (send the code in Settings and enter it)");
         if (missing.Count > 0)
-            return "Finish setup first — add " + string.Join(", ", missing) + " in Settings.";
+            return ("Finish setup first — add " + string.Join(", ", missing) + " in Settings.", OpenSettingsCommand);
         if (roleCount == 0)
-            return "No roles yet — open Roles and create your first application bundle.";
-        return "";
+            return ("No roles yet — open Roles and create your first application bundle.", ManageRolesCommand);
+        return ("", null);
     }
 
     private static string FormatTime(DateTime timestamp)

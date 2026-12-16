@@ -3,7 +3,8 @@
              xmlns:vm="using:JobSender.App.ViewModels"
              x:Class="JobSender.App.Views.RolesView"
              x:DataType="vm:RolesViewModel">
-  <Grid RowDefinitions="Auto,Auto,*" Margin="32,28,32,28" RowSpacing="14">
+  <Grid>
+  <Grid IsEnabled="{Binding !IsConfirmingDelete}" RowDefinitions="Auto,Auto,*" Margin="32,28,32,28" RowSpacing="14">
     <!-- Header -->
     <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
       <StackPanel Spacing="6">
@@ -28,21 +29,32 @@
       <Border Grid.Column="0" Classes="card" Padding="10">
         <Grid RowDefinitions="Auto,*" RowSpacing="8">
           <TextBox Text="{Binding SearchText, Mode=TwoWay}" Watermark="Search roles…" Margin="4,4,4,0" />
-          <ListBox Grid.Row="1" Classes="roles" ItemsSource="{Binding Roles}"
+          <ListBox Name="RoleList" Grid.Row="1" Classes="roles" ItemsSource="{Binding Roles}"
                    SelectedItem="{Binding SelectedRole, Mode=TwoWay}">
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:RoleItemViewModel">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                  <StackPanel Spacing="3" VerticalAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="5">
+                  <Border Classes="dragGrip" Width="22" MinHeight="36" Background="Transparent" Cursor="SizeNorthSouth" ToolTip.Tip="Drag to reorder">
+                    <Path Fill="#929BA9" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Data="M0 0h3v3h-3Z M6 0h3v3h-3Z M0 6h3v3h-3Z M6 6h3v3h-3Z M0 12h3v3h-3Z M6 12h3v3h-3Z"/>
+                  </Border>
+                  <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                     <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#6B7280" />
                   </StackPanel>
-                  <Button Grid.Column="1" Classes="rowDelete" Content="✕" ToolTip.Tip="Delete role"
+                  <Button Grid.Column="2" Classes="rowDelete" Content="✕" ToolTip.Tip="Delete role"
                           Command="{Binding DeleteCommand}" VerticalAlignment="Center" />
                 </Grid>
               </DataTemplate>
             </ListBox.ItemTemplate>
           </ListBox>
+          <Canvas Grid.Row="1" Name="DragLayer" IsHitTestVisible="False" IsVisible="False" ClipToBounds="True">
+            <Border Name="DropLine" Height="3" CornerRadius="2" Background="#F97316" />
+            <Border Name="DragCard" Canvas.Left="26" Width="230" Background="#FFF7ED" CornerRadius="8"
+                    BorderBrush="#F97316" BorderThickness="1" Padding="10,7" BoxShadow="0 3 10 0 #25000000">
+              <TextBlock Name="DragTitle" Foreground="#9A3412" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            </Border>
+          </Canvas>
           <TextBlock Grid.Row="1" Text="No roles yet. Click “+ New role” to create one."
                      Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
                      Margin="16,24" IsVisible="{Binding HasNoRoles}" />
@@ -71,17 +83,13 @@
                   <TextBlock Text="{Binding SelectedSubject}" FontSize="13.5" TextWrapping="Wrap" />
                 </StackPanel>
                 <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="12">
-                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                    <Border Width="42" Height="46" CornerRadius="8" Background="#FFF7ED" BorderBrush="#FED7AA" BorderThickness="1">
-                      <TextBlock Text="PDF" FontSize="11" FontWeight="Bold" Foreground="#C2410C"
-                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3">
                       <TextBlock Classes="eyebrow" Text="ATTACHED CV" />
                       <TextBlock Text="{Binding SelectedResumeName}" FontSize="13.5" FontWeight="SemiBold"
                                  TextTrimming="CharacterEllipsis" />
                     </StackPanel>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                       <Button Classes="accent" Content="View CV" Command="{Binding ViewResumeCommand}" />
                       <Button Classes="ghost" Content="Show in folder" Command="{Binding ShowResumeFolderCommand}" />
                     </StackPanel>
@@ -93,9 +101,6 @@
                   <Button Classes="ghost" Content="Local preview" Command="{Binding PreviewCommand}" Margin="0,0,8,8" />
                   <Button Classes="ghost" Content="Open previews" Command="{Binding OpenPreviewsCommand}" Margin="0,0,8,8" />
                   <Button Classes="ghost" Content="Edit" Command="{Binding EditCommand}" Margin="0,0,8,8" />
-                  <Button Classes="danger" Content="Delete" Command="{Binding DeleteCommand}" IsVisible="{Binding !IsConfirmingDelete}" Margin="0,0,8,8" />
-                  <Button Classes="danger" Content="Confirm delete" Command="{Binding ConfirmDeleteCommand}" IsVisible="{Binding IsConfirmingDelete}" Margin="0,0,8,8" />
-                  <Button Classes="ghost" Content="Cancel" Command="{Binding CancelDeleteCommand}" IsVisible="{Binding IsConfirmingDelete}" Margin="0,0,8,8" />
                 </WrapPanel>
               </StackPanel>
             </Border>
@@ -181,5 +186,20 @@
         </Border>
       </Grid>
     </Grid>
+  </Grid>
+    <Border Background="#660F172A" IsVisible="{Binding IsConfirmingDelete}">
+      <Border Classes="card" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="h2" Text="Delete role?" />
+          <TextBlock Text="{Binding PendingDelete.Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="This permanently deletes the role folder and all its files, including the saved CV, cover letter and recipient list. This cannot be undone." />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Classes="ghost" Content="Cancel" Command="{Binding CancelDeleteCommand}" IsCancel="True" />
+            <Button Classes="danger" Content="Confirm delete" Command="{Binding ConfirmDeleteCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
   </Grid>
 </UserControl>
