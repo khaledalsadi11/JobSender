@@ -83,7 +83,8 @@
         <StackPanel Grid.Column="1" Spacing="16">
           <Border Classes="card">
             <StackPanel Spacing="14">
-              <TextBlock Classes="eyebrow" Text="SMTP SERVER &amp; PASSWORD" />
+              <TextBlock Classes="eyebrow" Text="EMAIL PASSWORD" />
+              <Expander IsVisible="{Binding CanCustomizeSmtp}" Header="Advanced SMTP (non-Gmail)" HorizontalAlignment="Stretch">
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
                 <StackPanel Grid.Column="0" Spacing="6">
                   <TextBlock Classes="label" Text="SMTP server" />
@@ -94,6 +95,7 @@
                   <TextBox Text="{Binding SmtpPort, Mode=TwoWay}" Watermark="587" />
                 </StackPanel>
               </Grid>
+              </Expander>
               <StackPanel Spacing="6">
                 <TextBlock Classes="label" Text="App password" />
                 <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="●" Watermark="Paste your app password" />
@@ -147,7 +149,7 @@
               <StackPanel Spacing="6">
                 <TextBlock Classes="label" Text="Folder where your roles are stored" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                  <TextBox Text="{Binding RolesFolder, Mode=TwoWay}" Watermark="Leave empty to use the folder next to the app" />
+                  <TextBox Text="{Binding RolesFolder, Mode=TwoWay}" Watermark="Leave empty to use the private app data folder" />
                   <Button Grid.Column="1" Classes="ghost" Content="Browse…" Click="BrowseFolder_Click" />
                 </Grid>
                 <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="{Binding EffectiveRolesFolder, StringFormat='Currently using: {0}'}" />
@@ -161,7 +163,7 @@
               <TextBlock Classes="muted" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"
                          Text="1. Enable 2-Step Verification on your Google Account (myaccount.google.com/security)." />
               <TextBlock Classes="muted" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"
-                         Text="2. Open Google Account → Security → App passwords and create one (name it “JobSender”)." />
+                         Text="2. Open Google Account → Security → App passwords and create one (name it “KHD_JobSender”)." />
               <TextBlock Classes="muted" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"
                          Text="3. Paste the 16-character password above and press Save settings. Spaces are ignored." />
             </StackPanel>

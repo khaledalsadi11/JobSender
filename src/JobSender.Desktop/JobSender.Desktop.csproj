@@ -6,7 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>JobSender.Desktop</RootNamespace>
-    <AssemblyName>JobSender</AssemblyName>
+    <ApplicationIcon>../JobSender.App/Assets/brand.ico</ApplicationIcon>
+    <AssemblyName>KHD_JobSender</AssemblyName>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>

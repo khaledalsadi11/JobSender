@@ -35,8 +35,18 @@ public sealed class SettingsStore
         File.WriteAllText(_file, JsonSerializer.Serialize(Normalize(settings), JsonOptions));
     }
 
+    public static bool IsGmail(string? email) =>
+        email?.Trim().EndsWith("@gmail.com", StringComparison.OrdinalIgnoreCase) == true ||
+        email?.Trim().EndsWith("@googlemail.com", StringComparison.OrdinalIgnoreCase) == true;
+
     private static AppSettings Normalize(AppSettings s)
     {
+        if (IsGmail(s.Email))
+        {
+            s.SmtpHost = "smtp.gmail.com";
+            s.SmtpPort = 587;
+            s.SmtpUseSsl = true;
+        }
         if (string.IsNullOrWhiteSpace(s.SmtpHost)) s.SmtpHost = "smtp.gmail.com";
         if (s.SmtpPort is <= 0 or > 65535) s.SmtpPort = 587;
         if (s.DelaySeconds < 0) s.DelaySeconds = 0;

@@ -7,7 +7,7 @@
     <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
       <StackPanel Spacing="6">
         <TextBlock Classes="h1" Text="History" />
-        <TextBlock Classes="muted" Text="Every email JobSender has sent. Contacted addresses are never emailed twice." />
+        <TextBlock Classes="muted" Text="Every email KHD_JobSender has sent. Contacted addresses are never emailed twice." />
       </StackPanel>
       <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
         <TextBox Width="220" Text="{Binding SearchText, Mode=TwoWay}" Watermark="Search email or role…" />

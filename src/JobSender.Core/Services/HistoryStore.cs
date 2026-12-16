@@ -15,27 +15,9 @@ public sealed class HistoryStore
     public HistoryStore(string? file = null)
     {
         _file = file ?? AppPaths.HistoryFile;
-        MigrateLegacyHistory();
     }
 
     public string FilePath => _file;
-
-    /// <summary>Copies the history from the old console app (My Documents) the first time the new app runs.</summary>
-    private void MigrateLegacyHistory()
-    {
-        try
-        {
-            if (File.Exists(_file)) return;
-            string legacy = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "JobSender_History.txt");
-            if (!File.Exists(legacy)) return;
-            Directory.CreateDirectory(Path.GetDirectoryName(_file)!);
-            lock (FileLock) File.Copy(legacy, _file);
-        }
-        catch
-        {
-            // Migration is best-effort; never block startup because of it.
-        }
-    }
 
     public IReadOnlyList<HistoryEntry> Load()
     {

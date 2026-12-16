@@ -33,34 +33,10 @@ public sealed class RoleRepository
             return Path.GetFullPath(expanded);
         }
 
-        // Walk up from the executable to find the repository's "Roles" folder (development / portable layout).
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir != null)
-        {
-            string candidate = Path.Combine(dir.FullName, "Roles");
-            if (LooksLikeRolesFolder(candidate)) return candidate;
-            dir = dir.Parent;
-        }
-
-        string current = Path.Combine(Environment.CurrentDirectory, "Roles");
-        if (LooksLikeRolesFolder(current)) return current;
-
         Directory.CreateDirectory(AppPaths.DefaultRolesFolder);
         return AppPaths.DefaultRolesFolder;
     }
 
-    private static bool LooksLikeRolesFolder(string path)
-    {
-        if (!Directory.Exists(path)) return false;
-        try
-        {
-            return Directory.EnumerateDirectories(path).Any();
-        }
-        catch
-        {
-            return false;
-        }
-    }
 
     public RoleLoadResult LoadAll(string rolesFolder, string senderName)
     {

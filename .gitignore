@@ -3,6 +3,7 @@ obj/
 .vs/
 dist/
 JobSender.exe
+KHD_JobSender.exe
 Checks/
 Previews/
 Roles/

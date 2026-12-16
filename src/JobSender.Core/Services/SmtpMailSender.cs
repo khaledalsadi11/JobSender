@@ -64,9 +64,9 @@ public static class SmtpMailSender
         using var message = new MailMessage
         {
             From = new MailAddress(address, name),
-            Subject = "Your JobSender verification code",
-            Body = $"Hi {name},\r\n\r\nYour JobSender verification code is:\r\n\r\n    {code}\r\n\r\n" +
-                   "Enter this code in JobSender → Settings → Email verification. It expires in 15 minutes.\r\n\r\n" +
+            Subject = "Your KHD_JobSender verification code",
+            Body = $"Hi {name},\r\n\r\nYour KHD_JobSender verification code is:\r\n\r\n    {code}\r\n\r\n" +
+                   "Enter this code in KHD_JobSender → Settings → Email verification. It expires in 15 minutes.\r\n\r\n" +
                    "If you did not request this, you can ignore this email.",
             BodyEncoding = System.Text.Encoding.UTF8,
             SubjectEncoding = System.Text.Encoding.UTF8,

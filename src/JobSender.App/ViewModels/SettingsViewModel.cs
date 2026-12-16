@@ -50,9 +50,10 @@ public sealed class SettingsViewModel : ViewModelBase, IRefreshable
     public string Email
     {
         get => _email;
-        set { if (SetProperty(ref _email, value)) RaiseVerificationState(); }
+        set { if (SetProperty(ref _email, value)) { RaiseVerificationState(); OnPropertyChanged(nameof(CanCustomizeSmtp)); } }
     }
 
+    public bool CanCustomizeSmtp => !SettingsStore.IsGmail(Email);
     public string TestEmail { get => _testEmail; set => SetProperty(ref _testEmail, value); }
     public string SmtpHost { get => _smtpHost; set => SetProperty(ref _smtpHost, value); }
     public string SmtpPort { get => _smtpPort; set => SetProperty(ref _smtpPort, value); }
@@ -242,6 +243,11 @@ public sealed class SettingsViewModel : ViewModelBase, IRefreshable
             string testEmail = TestEmail.Trim();
             if (testEmail.Length > 0 && !MailAddress.TryCreate(testEmail, out _))
                 throw new InvalidDataException("The test email address is not valid.");
+            if (SettingsStore.IsGmail(email))
+            {
+                SmtpHost = "smtp.gmail.com";
+                SmtpPort = "587";
+            }
             if (!int.TryParse(SmtpPort.Trim(), out int port) || port < 1 || port > 65535)
                 throw new InvalidDataException("SMTP port must be a number between 1 and 65535 (587 for Gmail).");
             if (!int.TryParse(DelaySecondsText.Trim(), out int delay) || delay < 0 || delay > 3600)

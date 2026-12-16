@@ -120,12 +120,22 @@ public sealed class MainWindowViewModel : ViewModelBase
 
     public AppServices Services => _services;
 
+    public NavItem? NavigationSelection
+    {
+        get => SelectedSection == _settingsSection ? null : SelectedSection;
+        set
+        {
+            if (value is not null) SelectedSection = value;
+        }
+    }
+
     public NavItem? SelectedSection
     {
         get => _selectedSection;
         set
         {
             if (!SetProperty(ref _selectedSection, value)) return;
+            OnPropertyChanged(nameof(NavigationSelection));
             if (value?.Content is IRefreshable refreshable) refreshable.Refresh();
         }
     }
@@ -154,7 +164,7 @@ public sealed class MainWindowViewModel : ViewModelBase
         _services.ProfileChanged += UpdateAvatar;
         _services.Notified += OnNotified;
 
-        AddNotification("Welcome to JobSender", "Complete Settings, verify your sender email, then start sending tailored applications.", Palette.Primary);
+        AddNotification("Welcome to KHD_JobSender", "Complete Settings, verify your sender email, then start sending tailored applications.", Palette.Primary);
         UpdateProfile();
         UpdateAvatar();
         SelectedSection = Sections[0];

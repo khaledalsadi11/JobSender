@@ -1,7 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
-using JobSender.App.ViewModels;
 
 namespace JobSender.App.Views;
 
@@ -21,11 +19,6 @@ public partial class MainView : UserControl
         UpdateLayoutMode();
     }
 
-    private void OnProfileTapped(object? sender, TappedEventArgs e)
-    {
-        if (DataContext is MainWindowViewModel vm) vm.GoTo<SettingsViewModel>();
-    }
-
     /// <summary>Switches between the desktop sidebar and the compact top navigation bar.</summary>
     private void UpdateLayoutMode()
     {
@@ -33,6 +26,7 @@ public partial class MainView : UserControl
         if (_compact == compact) return;
         _compact = compact;
 
+        HeaderProfile.IsVisible = !compact;
         Sidebar.IsVisible = !compact;
         MobileTopBar.IsVisible = compact;
         if (compact)

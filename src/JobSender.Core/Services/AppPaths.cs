@@ -18,6 +18,6 @@ public static class AppPaths
             baseDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         if (string.IsNullOrWhiteSpace(baseDir))
             baseDir = AppContext.BaseDirectory;
-        return Path.Combine(baseDir, "JobSender");
+        return Path.Combine(baseDir, "KHD_JobSender");
     }
 }
