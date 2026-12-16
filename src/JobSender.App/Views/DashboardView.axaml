@@ -40,7 +40,7 @@
         <Border Grid.Column="2" Classes="card" Padding="18">
           <StackPanel Spacing="8">
             <TextBlock Classes="eyebrow" Text="SENT TODAY" />
-            <TextBlock Text="{Binding SentToday}" FontSize="34" FontWeight="Bold" Foreground="#16A34A" />
+            <TextBlock Text="{Binding SentToday}" FontSize="34" FontWeight="Bold" Foreground="#111827" />
             <TextBlock Text="{Binding SentTodaySub}" Classes="muted" FontSize="12" />
           </StackPanel>
         </Border>

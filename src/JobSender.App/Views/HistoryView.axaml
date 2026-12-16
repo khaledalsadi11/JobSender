@@ -29,7 +29,7 @@
           <Border Classes="card" Padding="16,12">
             <StackPanel Orientation="Horizontal" Spacing="12">
               <TextBlock Classes="eyebrow" Text="TODAY" VerticalAlignment="Center" />
-              <TextBlock Text="{Binding TodayText}" FontSize="22" FontWeight="Bold" Foreground="#16A34A" />
+              <TextBlock Text="{Binding TodayText}" FontSize="22" FontWeight="Bold" Foreground="#111827" />
             </StackPanel>
           </Border>
         </StackPanel>
