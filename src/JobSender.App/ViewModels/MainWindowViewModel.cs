@@ -51,6 +51,7 @@ public sealed class NotificationItem : ViewModelBase
 public sealed class MainWindowViewModel : ViewModelBase
 {
     private readonly AppServices _services = new();
+    private readonly NavItem _settingsSection;
     private NavItem? _selectedSection;
     private string _profileName = "";
     private string _profileEmail = "";
@@ -137,11 +138,13 @@ public sealed class MainWindowViewModel : ViewModelBase
         var history = new HistoryViewModel(this, _services);
         var settings = new SettingsViewModel(this, _services);
 
+        // Settings is reachable from the account card / profile controls, not the main navigation.
+        _settingsSection = new NavItem("Settings", "M4,7 H9 M15,7 H20 M12,4 A3,3 0 1 1 11.99,4 M4,17 H11 M17,17 H20 M14,14 A3,3 0 1 1 13.99,14", settings);
+
         Sections.Add(new NavItem("Dashboard", "M3,3 H10 V10 H3 Z M14,3 H21 V10 H14 Z M3,14 H10 V21 H3 Z M14,14 H21 V21 H14 Z", dashboard));
         Sections.Add(new NavItem("Roles", "M3,8 H21 V20 H3 Z M8,8 V5 H16 V8 M3,13 H21", roles));
         Sections.Add(new NavItem("Send", "M21,3 L3,10.5 L10,13.5 L13,21 Z M10,13.5 L21,3", send));
         Sections.Add(new NavItem("History", "M12,3 A9,9 0 1 1 11.99,3 M12,7 V12 L15.5,14.5", history));
-        Sections.Add(new NavItem("Settings", "M4,7 H9 M15,7 H20 M12,4 A3,3 0 1 1 11.99,4 M4,17 H11 M17,17 H20 M14,14 A3,3 0 1 1 13.99,14", settings));
 
         MarkNotificationsReadCommand = new RelayCommand(MarkNotificationsRead);
         ClearNotificationsCommand = new RelayCommand(ClearNotifications);
@@ -172,7 +175,7 @@ public sealed class MainWindowViewModel : ViewModelBase
         ProfileEmail = string.IsNullOrWhiteSpace(s.Email) ? "Open Settings to connect your email" : s.Email;
         IsEmailVerified = _services.IsEmailVerified;
         PlanText = configured
-            ? $"{(IsEmailVerified ? "Verified account" : "Email not verified")}  ·  {s.DailyLimit} sends/day  ·  {s.DelaySeconds}s delay"
+            ? $"{s.DailyLimit} sends/day  ·  {s.DelaySeconds}s delay"
             : "Email account not connected";
         OnPropertyChanged(nameof(Initials));
     }
@@ -224,7 +227,8 @@ public sealed class MainWindowViewModel : ViewModelBase
 
     public void GoTo<T>() where T : ViewModelBase
     {
-        var section = Sections.FirstOrDefault(item => item.Content is T);
+        var section = Sections.FirstOrDefault(item => item.Content is T)
+                      ?? (_settingsSection.Content is T ? _settingsSection : null);
         if (section == null) return;
         if (ReferenceEquals(SelectedSection, section))
         {
