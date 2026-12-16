@@ -97,6 +97,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
     public string SelectedSubject => SelectedRole?.Role.Subject ?? "";
     public string SelectedLetter => SelectedRole?.Role.Letter ?? "";
     public string SelectedResumeName => SelectedRole?.Role.ResumeFileName ?? "";
+    public string SelectedResumePath => SelectedRole?.Role.ResumePath ?? "";
     public IReadOnlyList<string> SelectedRecipientList => SelectedRole?.Role.Recipients ?? Array.Empty<string>();
     public string SelectedMeta
     {
@@ -156,6 +157,8 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
     public ICommand CancelDeleteCommand { get; }
     public ICommand PreviewCommand { get; }
     public ICommand OpenPreviewsCommand { get; }
+    public ICommand ViewResumeCommand { get; }
+    public ICommand ShowResumeFolderCommand { get; }
     public ICommand TestSendCommand { get; }
     public ICommand SendCommand { get; }
 
@@ -173,6 +176,8 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         CancelDeleteCommand = new RelayCommand(() => IsConfirmingDelete = false);
         PreviewCommand = new RelayCommand(Preview);
         OpenPreviewsCommand = new RelayCommand(OpenPreviews);
+        ViewResumeCommand = new RelayCommand(ViewResume);
+        ShowResumeFolderCommand = new RelayCommand(ShowResumeInFolder);
         TestSendCommand = new AsyncRelayCommand(TestSendAsync);
         SendCommand = new RelayCommand(() =>
         {
@@ -231,8 +236,8 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
     private void RaiseDetails()
     {
         Raise(nameof(HasSelection), nameof(ShowDetails), nameof(ShowEmpty), nameof(SelectedTitle), nameof(SelectedSubject),
-            nameof(SelectedLetter), nameof(SelectedResumeName), nameof(SelectedRecipientList), nameof(SelectedMeta),
-            nameof(SelectedPendingText));
+            nameof(SelectedLetter), nameof(SelectedResumeName), nameof(SelectedResumePath), nameof(SelectedRecipientList),
+            nameof(SelectedMeta), nameof(SelectedPendingText));
     }
 
     // ---------------- Editor ----------------
@@ -391,6 +396,49 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
         catch (Exception ex)
         {
             SetStatus(ex.Message, isError: true);
+        }
+    }
+
+    /// <summary>Opens the CV attached to the selected role with the system PDF viewer.</summary>
+    private void ViewResume()
+    {
+        if (SelectedRole == null) return;
+        string path = SelectedRole.Role.ResumePath;
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+        {
+            SetStatus("CV file was not found: " + path, isError: true);
+            return;
+        }
+        try
+        {
+            Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            SetStatus("Could not open CV: " + ex.Message, isError: true);
+        }
+    }
+
+    /// <summary>Opens the role's folder with the attached CV selected.</summary>
+    private void ShowResumeInFolder()
+    {
+        if (SelectedRole == null) return;
+        string path = SelectedRole.Role.ResumePath;
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+        {
+            SetStatus("CV file was not found: " + path, isError: true);
+            return;
+        }
+        try
+        {
+            if (OperatingSystem.IsWindows())
+                Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"") { UseShellExecute = true });
+            else
+                OpenFolder(Path.GetDirectoryName(path)!);
+        }
+        catch (Exception ex)
+        {
+            SetStatus("Could not open the CV folder: " + ex.Message, isError: true);
         }
     }
 
