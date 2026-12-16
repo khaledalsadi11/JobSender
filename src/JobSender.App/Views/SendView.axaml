@@ -41,10 +41,10 @@
                         IsEnabled="{Binding HasRecipients}" Padding="12,6" MinHeight="32" FontSize="12" />
               </StackPanel>
             </Grid>
-            <TextBlock Text="{Binding SelectedSummaryText}" FontSize="13" Foreground="#7DF1FF" FontWeight="Medium" />
+            <TextBlock Text="{Binding SelectedSummaryText}" FontSize="13" Foreground="#C2410C" FontWeight="Medium" />
             <TextBlock Classes="muted" Text="This role has no recipients yet. Add recipients from Roles → Edit, then come back here."
                        IsVisible="{Binding HasNoRecipients}" />
-            <Border Background="#081829" BorderBrush="#15304D" BorderThickness="1" CornerRadius="10" Padding="4"
+            <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="4"
                     IsVisible="{Binding HasRecipients}">
               <ScrollViewer MaxHeight="220">
                 <ItemsControl ItemsSource="{Binding Recipients}" Margin="8,4">
@@ -55,13 +55,13 @@
                                   VerticalAlignment="Center" MinWidth="0" Padding="0" />
                         <TextBlock Grid.Column="1" Text="{Binding Email}" Classes="mono" VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis" />
-                        <Border Grid.Column="2" CornerRadius="999" Padding="9,3" Background="#0E2E22"
+                        <Border Grid.Column="2" CornerRadius="999" Padding="9,3" Background="#ECFDF3"
                                 IsVisible="{Binding IsPending}" VerticalAlignment="Center">
-                          <TextBlock Text="Pending" FontSize="11" Foreground="#39FF14" />
+                          <TextBlock Text="Pending" FontSize="11" Foreground="#15803D" />
                         </Border>
-                        <Border Grid.Column="2" CornerRadius="999" Padding="9,3" Background="#152B44"
+                        <Border Grid.Column="2" CornerRadius="999" Padding="9,3" Background="#F3F4F6"
                                 IsVisible="{Binding IsContacted}" VerticalAlignment="Center">
-                          <TextBlock Text="Contacted" FontSize="11" Foreground="#8FA9C4" />
+                          <TextBlock Text="Contacted" FontSize="11" Foreground="#6B7280" />
                         </Border>
                       </Grid>
                     </DataTemplate>
@@ -99,12 +99,12 @@
 
             <Border Classes="bannerWarn" IsVisible="{Binding HasConfigWarning}" Padding="12,10">
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                <TextBlock Text="{Binding ConfigWarning}" Foreground="#FFD58A" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ConfigWarning}" Foreground="#B45309" TextWrapping="Wrap" VerticalAlignment="Center" />
                 <Button Grid.Column="1" Classes="ghost" Content="Open Settings" Command="{Binding OpenSettingsCommand}" />
               </Grid>
             </Border>
             <Border Classes="bannerWarn" IsVisible="{Binding HasLimitWarning}" Padding="12,10">
-              <TextBlock Text="{Binding LimitWarningText}" Foreground="#FFD58A" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding LimitWarningText}" Foreground="#B45309" TextWrapping="Wrap" />
             </Border>
 
             <!-- Review button -->
@@ -113,10 +113,10 @@
                     HorizontalAlignment="Left" Padding="22,12" FontSize="14" />
 
             <!-- Confirmation -->
-            <Border Background="#1C2114" CornerRadius="12" Padding="16" BorderBrush="#6B5320" BorderThickness="1"
+            <Border Background="#FFF7ED" CornerRadius="12" Padding="16" BorderBrush="#FED7AA" BorderThickness="1"
                     IsVisible="{Binding IsConfirming}">
               <StackPanel Spacing="10">
-                <TextBlock Text="{Binding ConfirmText}" TextWrapping="Wrap" FontSize="13" Foreground="#FFE2B0" />
+                <TextBlock Text="{Binding ConfirmText}" TextWrapping="Wrap" FontSize="13" Foreground="#9A3412" />
                 <StackPanel Orientation="Horizontal" Spacing="10">
                   <Button Classes="accent" Content="Confirm &amp; send now" Command="{Binding ConfirmSendCommand}" />
                   <Button Classes="ghost" Content="Cancel" Command="{Binding CancelConfirmCommand}" />
@@ -128,14 +128,14 @@
             <StackPanel Spacing="8" IsVisible="{Binding IsSending}">
               <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Text="Sending individual applications…" FontSize="13" FontWeight="Medium" />
-                <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Classes="mono" Foreground="#00E5FF" />
+                <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Classes="mono" Foreground="#F97316" />
               </Grid>
               <ProgressBar Value="{Binding Progress}" Maximum="100" />
               <Button Classes="danger" Content="Stop after current email" Command="{Binding CancelSendCommand}" HorizontalAlignment="Left" />
             </StackPanel>
 
             <!-- Result -->
-            <Border Background="#0A1A2E" CornerRadius="10" Padding="12" BorderBrush="#15304D" BorderThickness="1"
+            <Border Background="#F9FAFB" CornerRadius="10" Padding="12" BorderBrush="#E5E7EB" BorderThickness="1"
                     IsVisible="{Binding HasResult}">
               <StackPanel Spacing="4">
                 <TextBlock Text="{Binding ResultMessage}" Foreground="{Binding ResultBrush}" FontWeight="SemiBold"
@@ -150,16 +150,16 @@
         <Border Classes="card" IsVisible="{Binding HasLog}">
           <StackPanel Spacing="10">
             <TextBlock Classes="eyebrow" Text="LIVE LOG" />
-            <Border Background="#06121F" BorderBrush="#15304D" BorderThickness="1" CornerRadius="10" Padding="10">
+            <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="10">
               <ScrollViewer MaxHeight="240">
                 <ItemsControl ItemsSource="{Binding Logs}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:LogEntryViewModel">
                       <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="2,4">
-                        <TextBlock Text="{Binding Time}" Classes="mono" Foreground="#6484A3" />
+                        <TextBlock Text="{Binding Time}" Classes="mono" Foreground="#9CA3AF" />
                         <TextBlock Grid.Column="1" Text="{Binding Email}" Classes="mono" TextTrimming="CharacterEllipsis" />
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
-                          <TextBlock Text="{Binding Message}" FontSize="11" Foreground="#8FA9C4" VerticalAlignment="Center"
+                          <TextBlock Text="{Binding Message}" FontSize="11" Foreground="#6B7280" VerticalAlignment="Center"
                                      MaxWidth="280" TextTrimming="CharacterEllipsis" />
                           <TextBlock Text="{Binding StatusText}" FontSize="11" FontWeight="SemiBold"
                                      Foreground="{Binding StatusBrush}" VerticalAlignment="Center" />

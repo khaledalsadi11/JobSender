@@ -13,4 +13,6 @@ public sealed class AppSettings
     public int DailyLimit { get; set; } = 50;
     /// <summary>Empty means: auto-detect the "Roles" folder next to the app, or use the app-data folder.</summary>
     public string RolesFolder { get; set; } = "";
+    /// <summary>Sender email that completed the code verification flow (empty = not verified).</summary>
+    public string VerifiedEmail { get; set; } = "";
 }

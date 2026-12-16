@@ -8,6 +8,6 @@
         Width="1340" Height="850"
         MinWidth="1040" MinHeight="700"
         WindowStartupLocation="CenterScreen"
-        Background="#050D1A">
+        Background="#F5F6FA">
   <views:MainView />
 </Window>

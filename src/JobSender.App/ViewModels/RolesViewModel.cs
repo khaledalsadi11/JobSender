@@ -309,6 +309,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
             FormMessage = "";
             ReloadRoles(saved.FolderPath);
             SetStatus($"Role saved: {saved.Title}");
+            _services.Notify("Role saved", $"{saved.Title} is ready with {saved.Recipients.Count} recipient(s).");
         }
         catch (Exception ex)
         {
@@ -358,6 +359,7 @@ public sealed class RolesViewModel : ViewModelBase, IRefreshable
             SelectedRole = Roles.Count == 0 ? null : Roles[Math.Min(index, Roles.Count - 1)];
         }
         SetStatus($"Role deleted: {item.Title}");
+        _services.Notify("Role deleted", $"{item.Title} was removed from your roles.");
     }
 
     private void Preview()

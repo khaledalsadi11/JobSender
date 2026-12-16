@@ -4,8 +4,8 @@
   <Styles.Resources>
     <!-- ============ Buttons ============ -->
     <ControlTheme x:Key="AccentButton" TargetType="Button">
-      <Setter Property="Background" Value="#00E5FF" />
-      <Setter Property="Foreground" Value="#04131F" />
+      <Setter Property="Background" Value="#F97316" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="CornerRadius" Value="10" />
       <Setter Property="Padding" Value="18,10" />
@@ -23,7 +23,7 @@
                   BorderThickness="{TemplateBinding BorderThickness}"
                   CornerRadius="{TemplateBinding CornerRadius}"
                   Padding="{TemplateBinding Padding}"
-                  BoxShadow="0 0 18 0 #4400E5FF">
+                  BoxShadow="0 4 14 0 #33F97316">
             <ContentPresenter Content="{TemplateBinding Content}"
                               ContentTemplate="{TemplateBinding ContentTemplate}"
                               Foreground="{TemplateBinding Foreground}"
@@ -35,20 +35,20 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover /template/ Border#root">
-        <Setter Property="Background" Value="#5CEBFF" />
+        <Setter Property="Background" Value="#EA580C" />
       </Style>
       <Style Selector="^:pressed /template/ Border#root">
-        <Setter Property="Background" Value="#00B8CC" />
+        <Setter Property="Background" Value="#C2410C" />
       </Style>
       <Style Selector="^:disabled /template/ Border#root">
-        <Setter Property="Opacity" Value="0.35" />
+        <Setter Property="Opacity" Value="0.4" />
       </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="GhostButton" TargetType="Button">
-      <Setter Property="Background" Value="#0E2138" />
-      <Setter Property="Foreground" Value="#E8F4FF" />
-      <Setter Property="BorderBrush" Value="#23486B" />
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="Foreground" Value="#374151" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="10" />
       <Setter Property="Padding" Value="16,10" />
@@ -77,21 +77,21 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover /template/ Border#root">
-        <Setter Property="Background" Value="#16304D" />
-        <Setter Property="BorderBrush" Value="#2F658C" />
+        <Setter Property="Background" Value="#F9FAFB" />
+        <Setter Property="BorderBrush" Value="#D1D5DB" />
       </Style>
       <Style Selector="^:pressed /template/ Border#root">
-        <Setter Property="Background" Value="#0B1B2E" />
+        <Setter Property="Background" Value="#F3F4F6" />
       </Style>
       <Style Selector="^:disabled /template/ Border#root">
-        <Setter Property="Opacity" Value="0.35" />
+        <Setter Property="Opacity" Value="0.4" />
       </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="DangerButton" TargetType="Button">
-      <Setter Property="Background" Value="#2A1422" />
-      <Setter Property="Foreground" Value="#FF8A9E" />
-      <Setter Property="BorderBrush" Value="#6B2A3E" />
+      <Setter Property="Background" Value="#FEF2F2" />
+      <Setter Property="Foreground" Value="#B91C1C" />
+      <Setter Property="BorderBrush" Value="#FECACA" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="10" />
       <Setter Property="Padding" Value="16,10" />
@@ -120,14 +120,48 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover /template/ Border#root">
-        <Setter Property="Background" Value="#3A1B2D" />
-        <Setter Property="BorderBrush" Value="#A33D57" />
+        <Setter Property="Background" Value="#FEE2E2" />
+        <Setter Property="BorderBrush" Value="#FCA5A5" />
       </Style>
       <Style Selector="^:pressed /template/ Border#root">
-        <Setter Property="Background" Value="#22101C" />
+        <Setter Property="Background" Value="#FECACA" />
       </Style>
       <Style Selector="^:disabled /template/ Border#root">
-        <Setter Property="Opacity" Value="0.35" />
+        <Setter Property="Opacity" Value="0.4" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="IconButton" TargetType="Button">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#4B5563" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Width" Value="38" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="root"
+                  Background="{TemplateBinding Background}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#root">
+        <Setter Property="Background" Value="#F3F4F6" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#root">
+        <Setter Property="Background" Value="#E5E7EB" />
       </Style>
     </ControlTheme>
 
@@ -145,17 +179,16 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover /template/ Border#root">
-        <Setter Property="Background" Value="#10263F" />
+        <Setter Property="Background" Value="#F9FAFB" />
       </Style>
       <Style Selector="^:selected /template/ Border#root">
-        <Setter Property="Background" Value="#12344F" />
-        <Setter Property="BoxShadow" Value="0 0 16 0 #3300E5FF" />
+        <Setter Property="Background" Value="#FFF1E6" />
       </Style>
     </ControlTheme>
 
     <!-- ============ Compact (mobile / narrow) navigation items ============ -->
     <ControlTheme x:Key="NavPillTheme" TargetType="ListBoxItem">
-      <Setter Property="Background" Value="#0E2138" />
+      <Setter Property="Background" Value="#F9FAFB" />
       <Setter Property="Margin" Value="0,0,6,4" />
       <Setter Property="Padding" Value="11,7" />
       <Setter Property="Cursor" Value="Hand" />
@@ -167,18 +200,17 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover /template/ Border#root">
-        <Setter Property="Background" Value="#10263F" />
+        <Setter Property="Background" Value="#F3F4F6" />
       </Style>
       <Style Selector="^:selected /template/ Border#root">
-        <Setter Property="Background" Value="#12344F" />
-        <Setter Property="BoxShadow" Value="0 0 12 0 #3300E5FF" />
+        <Setter Property="Background" Value="#FFF1E6" />
       </Style>
     </ControlTheme>
 
     <!-- ============ Role list delete button ============ -->
     <ControlTheme x:Key="RowDeleteButton" TargetType="Button">
       <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="#8FA9C4" />
+      <Setter Property="Foreground" Value="#9CA3AF" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="CornerRadius" Value="7" />
       <Setter Property="Padding" Value="0" />
@@ -204,13 +236,13 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover /template/ Border#root">
-        <Setter Property="Background" Value="#3A1B2D" />
+        <Setter Property="Background" Value="#FEE2E2" />
       </Style>
       <Style Selector="^:pointerover">
-        <Setter Property="Foreground" Value="#FF8A9E" />
+        <Setter Property="Foreground" Value="#DC2626" />
       </Style>
       <Style Selector="^:pressed /template/ Border#root">
-        <Setter Property="Background" Value="#22101C" />
+        <Setter Property="Background" Value="#FECACA" />
       </Style>
     </ControlTheme>
 
@@ -228,11 +260,10 @@
         </ControlTemplate>
       </Setter>
       <Style Selector="^:pointerover /template/ Border#root">
-        <Setter Property="Background" Value="#10263F" />
+        <Setter Property="Background" Value="#F9FAFB" />
       </Style>
       <Style Selector="^:selected /template/ Border#root">
-        <Setter Property="Background" Value="#12344F" />
-        <Setter Property="BoxShadow" Value="0 0 14 0 #2A00E5FF" />
+        <Setter Property="Background" Value="#FFF1E6" />
       </Style>
     </ControlTheme>
 
@@ -284,7 +315,7 @@
   <Style Selector="TextBlock.label">
     <Setter Property="FontSize" Value="12" />
     <Setter Property="FontWeight" Value="Medium" />
-    <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+    <Setter Property="Foreground" Value="#4B5563" />
   </Style>
   <Style Selector="TextBlock.mono">
     <Setter Property="FontFamily" Value="{DynamicResource MonoFont}" />
@@ -294,14 +325,14 @@
 
   <!-- ============ Surfaces ============ -->
   <Style Selector="Border.sidebar">
-    <Setter Property="Background">
-      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
-        <GradientStop Color="#0A1C33" Offset="0" />
-        <GradientStop Color="#060F1C" Offset="1" />
-      </LinearGradientBrush>
-    </Setter>
-    <Setter Property="BorderBrush" Value="#14304E" />
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="BorderBrush" Value="#E5E7EB" />
     <Setter Property="BorderThickness" Value="0,0,1,0" />
+  </Style>
+  <Style Selector="Border.topbar">
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="BorderBrush" Value="#E5E7EB" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
   </Style>
   <Style Selector="Border.card">
     <Setter Property="Background" Value="{DynamicResource BgCard}" />
@@ -309,34 +340,51 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="16" />
     <Setter Property="Padding" Value="20" />
+    <Setter Property="BoxShadow" Value="0 1 3 0 #0F172A0D" />
   </Style>
   <Style Selector="Border.tile">
-    <Setter Property="Background" Value="{DynamicResource BgInput}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderSoft}" />
+    <Setter Property="Background" Value="#F9FAFB" />
+    <Setter Property="BorderBrush" Value="#E5E7EB" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="10" />
     <Setter Property="Padding" Value="12" />
   </Style>
   <Style Selector="Border.banner">
-    <Setter Property="Background" Value="#0D2439" />
-    <Setter Property="BorderBrush" Value="#1F4A6E" />
+    <Setter Property="Background" Value="#EFF6FF" />
+    <Setter Property="BorderBrush" Value="#BFDBFE" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="Padding" Value="14,12" />
   </Style>
   <Style Selector="Border.bannerWarn">
-    <Setter Property="Background" Value="#221D10" />
-    <Setter Property="BorderBrush" Value="#6B5320" />
+    <Setter Property="Background" Value="#FFFBEB" />
+    <Setter Property="BorderBrush" Value="#FDE68A" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="Padding" Value="14,12" />
   </Style>
   <Style Selector="Border.pill">
-    <Setter Property="Background" Value="#0E2A42" />
-    <Setter Property="BorderBrush" Value="#1F4A6E" />
+    <Setter Property="Background" Value="#FFF7ED" />
+    <Setter Property="BorderBrush" Value="#FED7AA" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="999" />
     <Setter Property="Padding" Value="11,4" />
+  </Style>
+  <Style Selector="Border.notifItem">
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="10" />
+  </Style>
+  <Style Selector="Border.notifItem.unread">
+    <Setter Property="Background" Value="#FFF7ED" />
+  </Style>
+
+  <!-- ============ Popups ============ -->
+  <Style Selector="FlyoutPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="14" />
   </Style>
 
   <!-- ============ Buttons ============ -->
@@ -354,6 +402,9 @@
   </Style>
   <Style Selector="Button.rowDelete">
     <Setter Property="Theme" Value="{DynamicResource RowDeleteButton}" />
+  </Style>
+  <Style Selector="Button.icon">
+    <Setter Property="Theme" Value="{DynamicResource IconButton}" />
   </Style>
 
   <!-- ============ Lists ============ -->
@@ -386,7 +437,7 @@
   <Style Selector="TextBox">
     <Setter Property="Background" Value="{DynamicResource BgInput}" />
     <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
-    <Setter Property="BorderBrush" Value="#1D4164" />
+    <Setter Property="BorderBrush" Value="#E5E7EB" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="9" />
     <Setter Property="Padding" Value="11,9" />
@@ -394,18 +445,18 @@
     <Setter Property="FontSize" Value="13" />
   </Style>
   <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
-    <Setter Property="BorderBrush" Value="#2B5E85" />
-    <Setter Property="Background" Value="#0A1E33" />
+    <Setter Property="BorderBrush" Value="#D1D5DB" />
+    <Setter Property="Background" Value="#FFFFFF" />
   </Style>
   <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
-    <Setter Property="BorderBrush" Value="#00E5FF" />
-    <Setter Property="Background" Value="#0A1E33" />
+    <Setter Property="BorderBrush" Value="#F97316" />
+    <Setter Property="Background" Value="#FFFFFF" />
   </Style>
 
   <Style Selector="ComboBox">
-    <Setter Property="Background" Value="{DynamicResource BgInput}" />
+    <Setter Property="Background" Value="#FFFFFF" />
     <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
-    <Setter Property="BorderBrush" Value="#1D4164" />
+    <Setter Property="BorderBrush" Value="#E5E7EB" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="9" />
     <Setter Property="Padding" Value="12,9" />
@@ -420,7 +471,7 @@
   </Style>
 
   <Style Selector="ProgressBar">
-    <Setter Property="Background" Value="#0F2740" />
+    <Setter Property="Background" Value="#F1F5F9" />
     <Setter Property="Foreground" Value="{DynamicResource Cyan}" />
     <Setter Property="MinHeight" Value="8" />
     <Setter Property="Height" Value="8" />

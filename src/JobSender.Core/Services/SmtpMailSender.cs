@@ -53,6 +53,29 @@ public static class SmtpMailSender
         await Task.Run(() => client.Send(message), cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>Sends a 6-digit verification code to the configured sender email so the user can prove it is theirs.</summary>
+    public static async Task SendVerificationAsync(AppSettings settings, string password, string code, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(settings.Email))
+            throw new InvalidOperationException("Enter your sender email in Settings first.");
+        string address = settings.Email.Trim();
+        string name = string.IsNullOrWhiteSpace(settings.FullName) ? address : settings.FullName.Trim();
+        using var client = CreateClient(settings, password);
+        using var message = new MailMessage
+        {
+            From = new MailAddress(address, name),
+            Subject = "Your JobSender verification code",
+            Body = $"Hi {name},\r\n\r\nYour JobSender verification code is:\r\n\r\n    {code}\r\n\r\n" +
+                   "Enter this code in JobSender → Settings → Email verification. It expires in 15 minutes.\r\n\r\n" +
+                   "If you did not request this, you can ignore this email.",
+            BodyEncoding = System.Text.Encoding.UTF8,
+            SubjectEncoding = System.Text.Encoding.UTF8,
+            IsBodyHtml = false,
+            To = { new MailAddress(address) }
+        };
+        await Task.Run(() => client.Send(message), cancellationToken).ConfigureAwait(false);
+    }
+
     public static string DescribeError(Exception error)
     {
         if (error is SmtpFailedRecipientException recipient)

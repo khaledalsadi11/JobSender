@@ -13,12 +13,12 @@
       <!-- Setup / load warnings -->
       <Border Classes="bannerWarn" IsVisible="{Binding ShowSetupBanner}">
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
-          <TextBlock Text="{Binding SetupBannerText}" TextWrapping="Wrap" Foreground="#FFD58A" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding SetupBannerText}" TextWrapping="Wrap" Foreground="#B45309" VerticalAlignment="Center" />
           <Button Grid.Column="1" Classes="ghost" Content="Open Settings" Command="{Binding OpenSettingsCommand}" />
         </Grid>
       </Border>
       <Border Classes="bannerWarn" IsVisible="{Binding HasLoadWarning}">
-        <TextBlock Text="{Binding LoadWarning}" TextWrapping="Wrap" Foreground="#FFD58A" />
+        <TextBlock Text="{Binding LoadWarning}" TextWrapping="Wrap" Foreground="#B45309" />
       </Border>
 
       <!-- Stat cards -->
@@ -26,28 +26,28 @@
         <Border Grid.Column="0" Classes="card" Padding="18">
           <StackPanel Spacing="8">
             <TextBlock Classes="eyebrow" Text="ROLES" />
-            <TextBlock Text="{Binding RolesCount}" FontSize="34" FontWeight="Bold" Foreground="#00E5FF" />
+            <TextBlock Text="{Binding RolesCount}" FontSize="34" FontWeight="Bold" Foreground="#F97316" />
             <TextBlock Text="{Binding RolesSub}" Classes="muted" FontSize="12" />
           </StackPanel>
         </Border>
         <Border Grid.Column="1" Classes="card" Padding="18">
           <StackPanel Spacing="8">
             <TextBlock Classes="eyebrow" Text="RECIPIENTS" />
-            <TextBlock Text="{Binding RecipientsTotal}" FontSize="34" FontWeight="Bold" Foreground="#7DF1FF" />
+            <TextBlock Text="{Binding RecipientsTotal}" FontSize="34" FontWeight="Bold" Foreground="#EA580C" />
             <TextBlock Text="{Binding RecipientsSub}" Classes="muted" FontSize="12" />
           </StackPanel>
         </Border>
         <Border Grid.Column="2" Classes="card" Padding="18">
           <StackPanel Spacing="8">
             <TextBlock Classes="eyebrow" Text="SENT TODAY" />
-            <TextBlock Text="{Binding SentToday}" FontSize="34" FontWeight="Bold" Foreground="#39FF14" />
+            <TextBlock Text="{Binding SentToday}" FontSize="34" FontWeight="Bold" Foreground="#16A34A" />
             <TextBlock Text="{Binding SentTodaySub}" Classes="muted" FontSize="12" />
           </StackPanel>
         </Border>
         <Border Grid.Column="3" Classes="card" Padding="18">
           <StackPanel Spacing="8">
             <TextBlock Classes="eyebrow" Text="SENT TOTAL" />
-            <TextBlock Text="{Binding SentTotal}" FontSize="34" FontWeight="Bold" Foreground="#E8F4FF" />
+            <TextBlock Text="{Binding SentTotal}" FontSize="34" FontWeight="Bold" Foreground="#111827" />
             <TextBlock Text="logged in history" Classes="muted" FontSize="12" />
           </StackPanel>
         </Border>
@@ -62,7 +62,7 @@
             <ProgressBar Value="{Binding TodayPercent}" Maximum="100" />
             <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
                        Text="Emails are sent one by one with a delay between them. Keeping the daily limit modest protects your mailbox reputation and keeps you under your provider's limit." />
-            <Border Height="1" Background="#15304D" />
+            <Border Height="1" Background="#E5E7EB" />
             <WrapPanel Orientation="Horizontal">
               <Button Classes="accent" Content="Start sending" Command="{Binding StartSendingCommand}" Margin="0,0,10,8" />
               <Button Classes="ghost" Content="Manage roles" Command="{Binding ManageRolesCommand}" Margin="0,0,10,8" />
@@ -79,7 +79,7 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:ActivityItem">
                   <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="0,0,0,11">
-                    <Border Width="8" Height="8" CornerRadius="4" Background="#39FF14" VerticalAlignment="Center" BoxShadow="0 0 10 0 #8839FF14" />
+                    <Border Width="8" Height="8" CornerRadius="4" Background="#F97316" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1" Spacing="2">
                       <TextBlock Text="{Binding Email}" FontSize="12.5" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
                       <TextBlock Text="{Binding RoleTitle}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis" />

@@ -9,16 +9,16 @@
       <Grid RowDefinitions="Auto,*,Auto" Margin="18,24,18,18">
         <!-- Brand -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="2,0,0,28">
-          <Border Width="40" Height="40" CornerRadius="12" Background="{StaticResource Cyan}" BoxShadow="0 0 22 0 #6600E5FF">
+          <Border Width="40" Height="40" CornerRadius="12" Background="#F97316" BoxShadow="0 6 16 0 #33F97316">
             <Viewbox Width="20" Height="20">
               <Path Data="M21,3 L3,10.5 L10,13.5 L13,21 Z M10,13.5 L21,3"
-                    Stroke="#04131F" StrokeThickness="2" Fill="Transparent"
+                    Stroke="#FFFFFF" StrokeThickness="2" Fill="Transparent"
                     StrokeLineCap="Round" StrokeJoin="Round" />
             </Viewbox>
           </Border>
           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="JobSender" FontSize="18" FontWeight="Bold" />
-            <TextBlock Text="APPLY SMARTER" FontSize="9" Foreground="{StaticResource Cyan}" LetterSpacing="1.6" FontWeight="SemiBold" />
+            <TextBlock Text="JobSender" FontSize="18" FontWeight="Bold" Foreground="#111827" />
+            <TextBlock Text="APPLY SMARTER" FontSize="9" Foreground="#F97316" LetterSpacing="1.6" FontWeight="SemiBold" />
           </StackPanel>
         </StackPanel>
 
@@ -29,22 +29,41 @@
             <DataTemplate x:DataType="vm:NavItem">
               <StackPanel Orientation="Horizontal" Spacing="12">
                 <Viewbox Width="18" Height="18">
-                  <Path Data="{Binding Icon}" Stroke="#00E5FF" StrokeThickness="1.8" Fill="Transparent"
+                  <Path Data="{Binding Icon}" Stroke="#F97316" StrokeThickness="1.8" Fill="Transparent"
                         StrokeLineCap="Round" StrokeJoin="Round" />
                 </Viewbox>
-                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Medium" Foreground="#E8F4FF" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Medium" Foreground="#1F2937" VerticalAlignment="Center" />
               </StackPanel>
             </DataTemplate>
           </ListBox.ItemTemplate>
         </ListBox>
 
         <!-- Account summary -->
-        <Border Grid.Row="2" CornerRadius="14" Padding="14" Background="#0B1E34" BorderBrush="#1B3E60" BorderThickness="1">
-          <StackPanel Spacing="5">
-            <TextBlock Text="{Binding ProfileName}" FontWeight="SemiBold" FontSize="13" Foreground="#E8F4FF" TextTrimming="CharacterEllipsis" />
-            <TextBlock Text="{Binding ProfileEmail}" FontSize="11" Foreground="#9AB4CE" TextTrimming="CharacterEllipsis" />
-            <Border Height="1" Background="#1B3E60" Margin="0,5" />
-            <TextBlock Text="{Binding PlanText}" FontSize="11" Foreground="#7DF1FF" TextWrapping="Wrap" />
+        <Border Grid.Row="2" CornerRadius="14" Padding="12" Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Border Width="36" Height="36" CornerRadius="18" Background="#FFEDD5" ClipToBounds="True">
+                <Grid>
+                  <Image Source="{Binding AvatarImage}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                  <TextBlock Text="{Binding Initials}" FontSize="12" FontWeight="Bold" Foreground="#C2410C"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoAvatar}" />
+                </Grid>
+              </Border>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                <TextBlock Text="{Binding ProfileName}" FontWeight="SemiBold" FontSize="12.5" Foreground="#111827" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding ProfileEmail}" FontSize="10.5" Foreground="#6B7280" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Grid>
+            <Border Height="1" Background="#E5E7EB" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Border Classes="pill" Padding="8,2" Background="#ECFDF3" BorderBrush="#BBF7D0" IsVisible="{Binding IsEmailVerified}">
+                <TextBlock Text="Verified" FontSize="10" FontWeight="SemiBold" Foreground="#15803D" />
+              </Border>
+              <Border Classes="pill" Padding="8,2" Background="#FFFBEB" BorderBrush="#FDE68A" IsVisible="{Binding IsEmailUnverified}">
+                <TextBlock Text="Not verified" FontSize="10" FontWeight="SemiBold" Foreground="#B45309" />
+              </Border>
+              <TextBlock Text="{Binding PlanText}" FontSize="10.5" Foreground="#6B7280" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </StackPanel>
           </StackPanel>
         </Border>
       </Grid>
@@ -52,18 +71,27 @@
 
     <!-- Compact / mobile top navigation (shown when the window is narrow or on phones) -->
     <Border Name="MobileTopBar" Grid.Row="0" Grid.Column="1" IsVisible="False"
-            Background="#081829" BorderBrush="#14304E" BorderThickness="0,0,0,1" Padding="14,10,14,6">
+            Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="14,10,14,6">
       <StackPanel Spacing="8">
         <Grid ColumnDefinitions="Auto,*,Auto">
-          <Border Width="30" Height="30" CornerRadius="9" Background="{StaticResource Cyan}" BoxShadow="0 0 14 0 #5500E5FF">
+          <Border Width="30" Height="30" CornerRadius="9" Background="#F97316" BoxShadow="0 4 10 0 #33F97316">
             <Viewbox Width="15" Height="15">
               <Path Data="M21,3 L3,10.5 L10,13.5 L13,21 Z M10,13.5 L21,3"
-                    Stroke="#04131F" StrokeThickness="2" Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round" />
+                    Stroke="#FFFFFF" StrokeThickness="2" Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round" />
             </Viewbox>
           </Border>
-          <TextBlock Grid.Column="1" Text="JobSender" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0" />
-          <TextBlock Grid.Column="2" Text="{Binding ProfileName}" FontSize="11" Foreground="{StaticResource TextSecondary}"
-                     VerticalAlignment="Center" MaxWidth="140" TextTrimming="CharacterEllipsis" />
+          <TextBlock Grid.Column="1" Text="JobSender" FontSize="15" FontWeight="Bold" Foreground="#111827" VerticalAlignment="Center" Margin="10,0,0,0" />
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Text="{Binding ProfileName}" FontSize="11" Foreground="#6B7280"
+                       VerticalAlignment="Center" MaxWidth="140" TextTrimming="CharacterEllipsis" />
+            <Border Width="28" Height="28" CornerRadius="14" Background="#FFEDD5" ClipToBounds="True">
+              <Grid>
+                <Image Source="{Binding AvatarImage}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                <TextBlock Text="{Binding Initials}" FontSize="10" FontWeight="Bold" Foreground="#C2410C"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoAvatar}" />
+              </Grid>
+            </Border>
+          </StackPanel>
         </Grid>
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
           <ListBox Classes="navMobile" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection, Mode=TwoWay}">
@@ -76,10 +104,10 @@
               <DataTemplate x:DataType="vm:NavItem">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                   <Viewbox Width="15" Height="15">
-                    <Path Data="{Binding Icon}" Stroke="#00E5FF" StrokeThickness="1.8" Fill="Transparent"
+                    <Path Data="{Binding Icon}" Stroke="#F97316" StrokeThickness="1.8" Fill="Transparent"
                           StrokeLineCap="Round" StrokeJoin="Round" />
                   </Viewbox>
-                  <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Medium" Foreground="#E8F4FF" VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Medium" Foreground="#1F2937" VerticalAlignment="Center" />
                 </StackPanel>
               </DataTemplate>
             </ListBox.ItemTemplate>
@@ -88,6 +116,95 @@
       </StackPanel>
     </Border>
 
-    <ContentControl Name="PageHost" Grid.Row="1" Grid.Column="1" Content="{Binding SelectedSection.Content}" />
+    <!-- Main workspace: workspace header + current page -->
+    <Grid Name="ContentGrid" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" RowDefinitions="Auto,*">
+      <Border Grid.Row="0" Classes="topbar" Padding="24,11">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+            <Border Width="6" Height="18" CornerRadius="3" Background="#F97316" />
+            <TextBlock Text="{Binding SelectedSection.Title}" FontSize="15" FontWeight="SemiBold" Foreground="#111827" VerticalAlignment="Center" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <!-- Notification bell + flyout -->
+            <Button Classes="icon" ToolTip.Tip="Notifications">
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight">
+                  <Border Width="350" Background="#FFFFFF" CornerRadius="14" Padding="12"
+                          BorderBrush="#E5E7EB" BorderThickness="1" BoxShadow="0 10 30 0 #1A0F172A">
+                    <StackPanel Spacing="8">
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBlock Text="Notifications" FontSize="14" FontWeight="SemiBold" Foreground="#111827" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                          <Button Classes="ghost" Content="Mark all read" Command="{Binding MarkNotificationsReadCommand}"
+                                  Padding="9,4" MinHeight="26" FontSize="10.5" IsVisible="{Binding HasUnread}" />
+                          <Button Classes="ghost" Content="Clear" Command="{Binding ClearNotificationsCommand}"
+                                  Padding="9,4" MinHeight="26" FontSize="10.5" IsVisible="{Binding HasNotifications}" />
+                        </StackPanel>
+                      </Grid>
+                      <Border Height="1" Background="#E5E7EB" />
+                      <ScrollViewer MaxHeight="360" IsVisible="{Binding HasNotifications}">
+                        <ItemsControl ItemsSource="{Binding Notifications}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NotificationItem">
+                              <Border Classes="notifItem" Classes.unread="{Binding IsUnread}" Margin="0,0,0,4">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                  <Border Width="8" Height="8" CornerRadius="4" Background="{Binding DotBrush}"
+                                          VerticalAlignment="Top" Margin="0,6,0,0" />
+                                  <StackPanel Grid.Column="1" Spacing="2">
+                                    <TextBlock Text="{Binding Title}" FontSize="12.5" FontWeight="SemiBold" Foreground="#111827" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Message}" FontSize="11.5" Foreground="#6B7280" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding TimeText}" FontSize="10.5" Foreground="#9CA3AF" />
+                                  </StackPanel>
+                                </Grid>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </ScrollViewer>
+                      <TextBlock Text="You're all caught up." FontSize="12" Foreground="#9CA3AF" Margin="4,8"
+                                 IsVisible="{Binding HasNoNotifications}" />
+                    </StackPanel>
+                  </Border>
+                </Flyout>
+              </Button.Flyout>
+              <Grid Width="38" Height="38">
+                <Path Data="M12,3 A6,6 0 0 0 6,9 V14 L4,17 H20 L18,14 V9 A6,6 0 0 0 12,3 Z M10,20 A2,2 0 0 0 14,20"
+                      Stroke="#4B5563" StrokeThickness="1.8" Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round"
+                      Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Border IsVisible="{Binding HasUnread}" Background="#F97316" CornerRadius="999" MinWidth="16" Height="16"
+                        Padding="4,0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,-2,0"
+                        BorderBrush="#FFFFFF" BorderThickness="2">
+                  <TextBlock Text="{Binding NotificationBadgeText}" FontSize="9" FontWeight="Bold" Foreground="#FFFFFF"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+              </Grid>
+            </Button>
+
+            <!-- Profile chip -->
+            <Border Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="12" Padding="5,5,12,5"
+                    Cursor="Hand" Tapped="OnProfileTapped" ToolTip.Tip="Open profile settings">
+              <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="9">
+                <Border Width="34" Height="34" CornerRadius="17" Background="#FFEDD5" ClipToBounds="True">
+                  <Grid>
+                    <Image Source="{Binding AvatarImage}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+                    <TextBlock Text="{Binding Initials}" FontSize="11.5" FontWeight="Bold" Foreground="#C2410C"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding HasNoAvatar}" />
+                  </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="0">
+                  <TextBlock Text="{Binding ProfileName}" FontSize="12.5" FontWeight="SemiBold" Foreground="#111827"
+                             MaxWidth="150" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding ProfileEmail}" FontSize="10.5" Foreground="#6B7280"
+                             MaxWidth="150" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <ContentControl Name="PageHost" Grid.Row="1" Content="{Binding SelectedSection.Content}" />
+    </Grid>
   </Grid>
 </UserControl>

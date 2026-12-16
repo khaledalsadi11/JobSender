@@ -1,5 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using JobSender.App.ViewModels;
 
 namespace JobSender.App.Views;
 
@@ -19,6 +21,11 @@ public partial class MainView : UserControl
         UpdateLayoutMode();
     }
 
+    private void OnProfileTapped(object? sender, TappedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel vm) vm.GoTo<SettingsViewModel>();
+    }
+
     /// <summary>Switches between the desktop sidebar and the compact top navigation bar.</summary>
     private void UpdateLayoutMode()
     {
@@ -32,13 +39,17 @@ public partial class MainView : UserControl
         {
             RootGrid.ColumnDefinitions = new ColumnDefinitions("*");
             Grid.SetColumn(MobileTopBar, 0);
-            Grid.SetColumn(PageHost, 0);
+            Grid.SetColumn(ContentGrid, 0);
+            Grid.SetRow(ContentGrid, 1);
+            Grid.SetRowSpan(ContentGrid, 1);
         }
         else
         {
             RootGrid.ColumnDefinitions = new ColumnDefinitions("246,*");
             Grid.SetColumn(MobileTopBar, 1);
-            Grid.SetColumn(PageHost, 1);
+            Grid.SetColumn(ContentGrid, 1);
+            Grid.SetRow(ContentGrid, 0);
+            Grid.SetRowSpan(ContentGrid, 2);
         }
     }
 }

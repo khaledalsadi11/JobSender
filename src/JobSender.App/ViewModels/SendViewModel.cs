@@ -171,6 +171,8 @@ public sealed class SendViewModel : ViewModelBase, IRefreshable
             if (string.IsNullOrWhiteSpace(s.SmtpHost)) return "Set your SMTP server in Settings before sending.";
             if (!SecretStore.HasSecret && string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GMAIL_APP_PASSWORD")))
                 return "Save your SMTP app password in Settings before sending.";
+            if (!_services.IsEmailVerified)
+                return "Verify your sender email in Settings before sending — send the code and enter it to unlock sending.";
             return "";
         }
     }
@@ -376,6 +378,9 @@ public sealed class SendViewModel : ViewModelBase, IRefreshable
             ResultBrush = summary.FatalError != null ? Palette.Danger : summary.Cancelled || summary.Failed > 0 ? Palette.Warning : Palette.Success;
             ProgressText = summary.Cancelled ? "Cancelled" : "Finished";
             if (summary.Sent > 0) _services.NotifyHistoryChanged();
+            _services.Notify(summary.FatalError != null ? "Sending stopped" : "Send finished",
+                summary.FatalError ?? (summary.Cancelled ? $"Stopped by you · sent {summary.Sent}, failed {summary.Failed}, skipped {summary.Skipped}."
+                                                         : $"Sent {summary.Sent} application(s) · failed {summary.Failed}, skipped {summary.Skipped}."));
             ReloadRoleOptions(role.FolderPath);
         }
         else

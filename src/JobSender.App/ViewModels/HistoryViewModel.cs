@@ -94,6 +94,7 @@ public sealed class HistoryViewModel : ViewModelBase, IRefreshable
             _services.NotifyHistoryChanged();
             Refresh();
             StatusMessage = "History cleared. All recipients are pending again.";
+            _services.Notify("History cleared", "Your sending history was cleared and recipients are pending again.");
         }
         catch (Exception ex)
         {

@@ -120,6 +120,8 @@ public sealed class DashboardViewModel : ViewModelBase, IRefreshable
         if (string.IsNullOrWhiteSpace(settings.Email)) missing.Add("your sender email");
         if (!JobSender.Core.Services.SecretStore.HasSecret && string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GMAIL_APP_PASSWORD")))
             missing.Add("your SMTP app password");
+        if (!string.IsNullOrWhiteSpace(settings.Email) && !_services.IsEmailVerified)
+            missing.Add("email verification (send the code in Settings and enter it)");
         if (missing.Count > 0)
             return "Finish setup first — add " + string.Join(", ", missing) + " in Settings.";
         if (roleCount == 0)

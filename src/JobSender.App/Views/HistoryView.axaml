@@ -23,19 +23,19 @@
           <Border Classes="card" Padding="16,12">
             <StackPanel Orientation="Horizontal" Spacing="12">
               <TextBlock Classes="eyebrow" Text="TOTAL SENT" VerticalAlignment="Center" />
-              <TextBlock Text="{Binding TotalText}" FontSize="22" FontWeight="Bold" Foreground="#00E5FF" />
+              <TextBlock Text="{Binding TotalText}" FontSize="22" FontWeight="Bold" Foreground="#F97316" />
             </StackPanel>
           </Border>
           <Border Classes="card" Padding="16,12">
             <StackPanel Orientation="Horizontal" Spacing="12">
               <TextBlock Classes="eyebrow" Text="TODAY" VerticalAlignment="Center" />
-              <TextBlock Text="{Binding TodayText}" FontSize="22" FontWeight="Bold" Foreground="#39FF14" />
+              <TextBlock Text="{Binding TodayText}" FontSize="22" FontWeight="Bold" Foreground="#16A34A" />
             </StackPanel>
           </Border>
         </StackPanel>
 
         <Border Classes="banner" IsVisible="{Binding HasStatus}">
-          <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#7DF1FF" />
+          <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#1D4ED8" />
         </Border>
 
         <Border Classes="card" Padding="0">
@@ -45,14 +45,14 @@
               <TextBlock Grid.Column="1" Classes="eyebrow" Text="RECIPIENT" />
               <TextBlock Grid.Column="2" Classes="eyebrow" Text="ROLE" />
             </Grid>
-            <Border Height="1" Background="#15304D" />
+            <Border Height="1" Background="#E5E7EB" />
             <ItemsControl ItemsSource="{Binding Entries}" Margin="20,8,20,14" IsVisible="{Binding HasEntries}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:HistoryItemViewModel">
                   <Grid ColumnDefinitions="180,*,260" ColumnSpacing="12" Margin="0,6">
-                    <TextBlock Text="{Binding TimeText}" Classes="mono" Foreground="#6484A3" />
+                    <TextBlock Text="{Binding TimeText}" Classes="mono" Foreground="#9CA3AF" />
                     <TextBlock Grid.Column="1" Text="{Binding Email}" Classes="mono" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Grid.Column="2" Text="{Binding RoleTitle}" FontSize="12.5" Foreground="#9AB4CE" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding RoleTitle}" FontSize="12.5" Foreground="#6B7280" TextTrimming="CharacterEllipsis" />
                   </Grid>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>

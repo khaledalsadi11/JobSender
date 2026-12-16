@@ -16,7 +16,7 @@
     <!-- Banners -->
     <StackPanel Grid.Row="1" Spacing="8">
       <Border Classes="bannerWarn" IsVisible="{Binding HasLoadErrors}" Padding="12,10">
-        <TextBlock Text="{Binding LoadErrorsText}" TextWrapping="Wrap" Foreground="#FFD58A" FontSize="12" />
+        <TextBlock Text="{Binding LoadErrorsText}" TextWrapping="Wrap" Foreground="#B45309" FontSize="12" />
       </Border>
       <Border Classes="banner" IsVisible="{Binding HasStatusMessage}" Padding="12,10">
         <TextBlock Text="{Binding StatusMessage}" Foreground="{Binding StatusBrush}" TextWrapping="Wrap" FontSize="12.5" />
@@ -35,7 +35,7 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                   <StackPanel Spacing="3" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#8FA9C4" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#6B7280" />
                   </StackPanel>
                   <Button Grid.Column="1" Classes="rowDelete" Content="✕" ToolTip.Tip="Delete role"
                           Command="{Binding DeleteCommand}" VerticalAlignment="Center" />
@@ -62,10 +62,10 @@
                     <TextBlock Text="{Binding SelectedMeta}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
                   </StackPanel>
                   <Border Grid.Column="1" Classes="pill" VerticalAlignment="Top">
-                    <TextBlock Text="{Binding SelectedPendingText}" FontSize="11" Foreground="#7DF1FF" FontWeight="Medium" />
+                    <TextBlock Text="{Binding SelectedPendingText}" FontSize="11" Foreground="#C2410C" FontWeight="Medium" />
                   </Border>
                 </Grid>
-                <Border Height="1" Background="#15304D" />
+                <Border Height="1" Background="#E5E7EB" />
                 <StackPanel Spacing="4">
                   <TextBlock Classes="eyebrow" Text="SUBJECT" />
                   <TextBlock Text="{Binding SelectedSubject}" FontSize="13.5" TextWrapping="Wrap" />
@@ -86,7 +86,7 @@
             <Border Classes="card">
               <StackPanel Spacing="10">
                 <TextBlock Classes="eyebrow" Text="COVER LETTER" />
-                <SelectableTextBlock Text="{Binding SelectedLetter}" TextWrapping="Wrap" FontSize="13.5" LineHeight="22" Foreground="#D7E8FA" />
+                <SelectableTextBlock Text="{Binding SelectedLetter}" TextWrapping="Wrap" FontSize="13.5" LineHeight="22" Foreground="#374151" />
               </StackPanel>
             </Border>
 
@@ -96,7 +96,7 @@
                 <ItemsControl ItemsSource="{Binding SelectedRecipientList}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="x:String">
-                      <TextBlock Text="{Binding}" Classes="mono" Foreground="#9AB4CE" Margin="0,0,0,4" />
+                      <TextBlock Text="{Binding}" Classes="mono" Foreground="#6B7280" Margin="0,0,0,4" />
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>

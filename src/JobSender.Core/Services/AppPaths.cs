@@ -7,6 +7,7 @@ public static class AppPaths
     public static string SettingsFile => Path.Combine(Root, "settings.json");
     public static string SecretFile => Path.Combine(Root, "smtp.secret");
     public static string HistoryFile => Path.Combine(Root, "history.txt");
+    public static string AvatarFile => Path.Combine(Root, "avatar.img");
     public static string PreviewsFolder => Path.Combine(Root, "Previews");
     public static string DefaultRolesFolder => Path.Combine(Root, "Roles");
 
