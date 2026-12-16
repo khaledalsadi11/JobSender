@@ -9,3 +9,10 @@ Roles/
 *.eml
 *.user
 *.suo
+
+# Never commit user data (settings, secrets, avatar, history, CVs/letters)
+settings.json
+smtp.secret
+avatar.img
+history.txt
+*.pdf
