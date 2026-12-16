@@ -1,0 +1,168 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JobSender.App.ViewModels"
+             x:Class="JobSender.App.Views.RolesView"
+             x:DataType="vm:RolesViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" Margin="32,28,32,28" RowSpacing="14">
+    <!-- Header -->
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="h1" Text="Roles" />
+        <TextBlock Classes="muted" Text="Each role bundles a tailored cover letter, a CV and its recipients." />
+      </StackPanel>
+      <Button Grid.Column="1" Classes="accent" Content="+  New role" Command="{Binding AddCommand}" VerticalAlignment="Center" />
+    </Grid>
+
+    <!-- Banners -->
+    <StackPanel Grid.Row="1" Spacing="8">
+      <Border Classes="bannerWarn" IsVisible="{Binding HasLoadErrors}" Padding="12,10">
+        <TextBlock Text="{Binding LoadErrorsText}" TextWrapping="Wrap" Foreground="#FFD58A" FontSize="12" />
+      </Border>
+      <Border Classes="banner" IsVisible="{Binding HasStatusMessage}" Padding="12,10">
+        <TextBlock Text="{Binding StatusMessage}" Foreground="{Binding StatusBrush}" TextWrapping="Wrap" FontSize="12.5" />
+      </Border>
+    </StackPanel>
+
+    <Grid Grid.Row="2" ColumnDefinitions="330,*" ColumnSpacing="16">
+      <!-- Role list -->
+      <Border Grid.Column="0" Classes="card" Padding="10">
+        <Grid RowDefinitions="Auto,*" RowSpacing="8">
+          <TextBox Text="{Binding SearchText, Mode=TwoWay}" Watermark="Search roles…" Margin="4,4,4,0" />
+          <ListBox Grid.Row="1" Classes="roles" ItemsSource="{Binding Roles}"
+                   SelectedItem="{Binding SelectedRole, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:RoleItemViewModel">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <StackPanel Spacing="3" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#8FA9C4" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Classes="rowDelete" Content="✕" ToolTip.Tip="Delete role"
+                          Command="{Binding DeleteCommand}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Grid.Row="1" Text="No roles yet. Click “+ New role” to create one."
+                     Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
+                     Margin="16,24" IsVisible="{Binding HasNoRoles}" />
+        </Grid>
+      </Border>
+
+      <!-- Right panel -->
+      <Grid Grid.Column="1">
+        <!-- Details -->
+        <ScrollViewer IsVisible="{Binding ShowDetails}">
+          <StackPanel Spacing="14" Margin="0,0,4,0">
+            <Border Classes="card">
+              <StackPanel Spacing="14">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="{Binding SelectedTitle}" Classes="h2" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedMeta}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <Border Grid.Column="1" Classes="pill" VerticalAlignment="Top">
+                    <TextBlock Text="{Binding SelectedPendingText}" FontSize="11" Foreground="#7DF1FF" FontWeight="Medium" />
+                  </Border>
+                </Grid>
+                <Border Height="1" Background="#15304D" />
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="eyebrow" Text="SUBJECT" />
+                  <TextBlock Text="{Binding SelectedSubject}" FontSize="13.5" TextWrapping="Wrap" />
+                </StackPanel>
+                <WrapPanel Orientation="Horizontal">
+                  <Button Classes="accent" Content="Send to recipients" Command="{Binding SendCommand}" Margin="0,0,8,8" />
+                  <Button Classes="ghost" Content="Send test email" Command="{Binding TestSendCommand}" Margin="0,0,8,8" />
+                  <Button Classes="ghost" Content="Local preview" Command="{Binding PreviewCommand}" Margin="0,0,8,8" />
+                  <Button Classes="ghost" Content="Open previews" Command="{Binding OpenPreviewsCommand}" Margin="0,0,8,8" />
+                  <Button Classes="ghost" Content="Edit" Command="{Binding EditCommand}" Margin="0,0,8,8" />
+                  <Button Classes="danger" Content="Delete" Command="{Binding DeleteCommand}" IsVisible="{Binding !IsConfirmingDelete}" Margin="0,0,8,8" />
+                  <Button Classes="danger" Content="Confirm delete" Command="{Binding ConfirmDeleteCommand}" IsVisible="{Binding IsConfirmingDelete}" Margin="0,0,8,8" />
+                  <Button Classes="ghost" Content="Cancel" Command="{Binding CancelDeleteCommand}" IsVisible="{Binding IsConfirmingDelete}" Margin="0,0,8,8" />
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="eyebrow" Text="COVER LETTER" />
+                <SelectableTextBlock Text="{Binding SelectedLetter}" TextWrapping="Wrap" FontSize="13.5" LineHeight="22" Foreground="#D7E8FA" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="eyebrow" Text="RECIPIENTS" />
+                <ItemsControl ItemsSource="{Binding SelectedRecipientList}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <TextBlock Text="{Binding}" Classes="mono" Foreground="#9AB4CE" Margin="0,0,0,4" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- Editor -->
+        <ScrollViewer IsVisible="{Binding IsEditing}">
+          <Border Classes="card" VerticalAlignment="Top" Margin="0,0,4,0">
+            <StackPanel Spacing="14">
+              <TextBlock Text="{Binding EditorHeading}" Classes="h2" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Grid.Column="0" Spacing="6">
+                  <TextBlock Classes="label" Text="Job title" />
+                  <TextBox Text="{Binding EditTitle, Mode=TwoWay}" Watermark="e.g. Junior Backend Developer" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                  <TextBlock Classes="label" Text="Email subject" />
+                  <TextBox Text="{Binding EditSubject, Mode=TwoWay}" Watermark="Empty = Title - Your Name" />
+                </StackPanel>
+              </Grid>
+
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Grid.Column="0" Spacing="6">
+                  <TextBlock Classes="label" Text="CV file (PDF)" />
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBox Text="{Binding EditResumePath, Mode=TwoWay}" Watermark="No file selected" IsReadOnly="True" />
+                    <Button Grid.Column="1" Classes="ghost" Content="Browse…" Click="BrowseCv_Click" />
+                  </Grid>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                  <TextBlock Classes="label" Text="Recipients — one email per line" />
+                  <TextBox Text="{Binding EditRecipientsText, Mode=TwoWay}" AcceptsReturn="True" TextWrapping="Wrap"
+                           Height="96" VerticalContentAlignment="Top" Watermark="hr@company.com" />
+                </StackPanel>
+              </Grid>
+
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Cover letter" />
+                <TextBox Text="{Binding EditLetter, Mode=TwoWay}" AcceptsReturn="True" TextWrapping="Wrap"
+                         Height="250" VerticalContentAlignment="Top" Watermark="Dear Hiring Team, …" />
+              </StackPanel>
+
+              <TextBlock Text="{Binding FormMessage}" Foreground="{Binding FormMessageBrush}" TextWrapping="Wrap"
+                         FontSize="12.5" IsVisible="{Binding HasFormMessage}" />
+
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Classes="accent" Content="Save role" Command="{Binding SaveCommand}" />
+                <Button Classes="ghost" Content="Cancel" Command="{Binding CancelEditCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </ScrollViewer>
+
+        <!-- Empty state -->
+        <Border Classes="card" IsVisible="{Binding ShowEmpty}" VerticalAlignment="Top">
+          <StackPanel Spacing="8" Margin="0,28">
+            <TextBlock Text="No role selected" Classes="h2" HorizontalAlignment="Center" />
+            <TextBlock Text="Select a role from the list or create a new application bundle to get started."
+                       Classes="muted" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" />
+            <Button Classes="accent" Content="+  New role" Command="{Binding AddCommand}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

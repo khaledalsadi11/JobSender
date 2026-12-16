@@ -1,0 +1,127 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JobSender.App.ViewModels"
+             x:Class="JobSender.App.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,28,32,32" Spacing="18">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="h1" Text="Settings" />
+        <TextBlock Classes="muted" Text="Your profile, email account and sending safety limits. Everything is stored locally on this device." />
+      </StackPanel>
+
+      <Border Classes="banner" IsVisible="{Binding HasMessage}" Padding="12,10">
+        <TextBlock Text="{Binding Message}" Foreground="{Binding MessageBrush}" TextWrapping="Wrap" FontWeight="Medium" />
+      </Border>
+
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+        <!-- Left column -->
+        <StackPanel Grid.Column="0" Spacing="16">
+          <Border Classes="card">
+            <StackPanel Spacing="14">
+              <TextBlock Classes="eyebrow" Text="YOUR PROFILE" />
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Full name" />
+                <TextBox Text="{Binding FullName, Mode=TwoWay}" Watermark="e.g. Your Full Name" />
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Sender email (the account you send from)" />
+                <TextBox Text="{Binding Email, Mode=TwoWay}" Watermark="you@gmail.com" />
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Test email (used for “Send test email”)" />
+                <TextBox Text="{Binding TestEmail, Mode=TwoWay}" Watermark="your.test@email.com" />
+              </StackPanel>
+              <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
+                         Text="The sender name and email appear in the From field of every application. The subject defaults to “Job Title - Full Name” when left empty on a role." />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="14">
+              <TextBlock Classes="eyebrow" Text="SENDING SAFETY" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Grid.Column="0" Spacing="6">
+                  <TextBlock Classes="label" Text="Delay between emails (seconds)" />
+                  <TextBox Text="{Binding DelaySecondsText, Mode=TwoWay}" Watermark="15" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                  <TextBlock Classes="label" Text="Daily limit (emails per day)" />
+                  <TextBox Text="{Binding DailyLimitText, Mode=TwoWay}" Watermark="50" />
+                </StackPanel>
+              </Grid>
+              <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap"
+                         Text="Gmail free accounts can send to about 500 recipients per day. Sending identical messages too fast can get your account limited or flagged as spam — a moderate limit and a delay of 15–60 seconds is strongly recommended." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- Right column -->
+        <StackPanel Grid.Column="1" Spacing="16">
+          <Border Classes="card">
+            <StackPanel Spacing="14">
+              <TextBlock Classes="eyebrow" Text="SMTP SERVER &amp; PASSWORD" />
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                <StackPanel Grid.Column="0" Spacing="6">
+                  <TextBlock Classes="label" Text="SMTP server" />
+                  <TextBox Text="{Binding SmtpHost, Mode=TwoWay}" Watermark="smtp.gmail.com" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6" Width="110">
+                  <TextBlock Classes="label" Text="Port" />
+                  <TextBox Text="{Binding SmtpPort, Mode=TwoWay}" Watermark="587" />
+                </StackPanel>
+              </Grid>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="App password" />
+                <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="●" Watermark="Paste your app password" />
+                <TextBlock Text="{Binding PasswordHint}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Border Classes="pill" IsVisible="{Binding HasSavedPassword}">
+                  <TextBlock Text="Password saved securely" FontSize="11" Foreground="#39FF14" />
+                </Border>
+                <Border Classes="pill" IsVisible="{Binding HasNoSavedPassword}">
+                  <TextBlock Text="No password saved" FontSize="11" Foreground="#FFB020" />
+                </Border>
+                <Button Classes="ghost" Content="Remove saved password" Command="{Binding RemovePasswordCommand}"
+                        IsVisible="{Binding HasSavedPassword}" Padding="12,4" MinHeight="28" FontSize="11.5" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="eyebrow" Text="ROLES FOLDER" />
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Folder where your roles are stored" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBox Text="{Binding RolesFolder, Mode=TwoWay}" Watermark="Leave empty to use the folder next to the app" />
+                  <Button Grid.Column="1" Classes="ghost" Content="Browse…" Click="BrowseFolder_Click" />
+                </Grid>
+                <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="{Binding EffectiveRolesFolder, StringFormat='Currently using: {0}'}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="eyebrow" Text="GMAIL APP PASSWORD — 3 QUICK STEPS" />
+              <TextBlock Classes="muted" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"
+                         Text="1. Enable 2-Step Verification on your Google Account (myaccount.google.com/security)." />
+              <TextBlock Classes="muted" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"
+                         Text="2. Open Google Account → Security → App passwords and create one (name it “JobSender”)." />
+              <TextBlock Classes="muted" FontSize="12.5" TextWrapping="Wrap" LineHeight="20"
+                         Text="3. Paste the 16-character password above and press Save settings. Spaces are ignored." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Classes="accent" Content="Save settings" Command="{Binding SaveCommand}" Padding="24,12" FontSize="14" />
+        <TextBlock Classes="muted" VerticalAlignment="Center" FontSize="12"
+                   Text="Password is encrypted with your Windows account (DPAPI) and never leaves this device." />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

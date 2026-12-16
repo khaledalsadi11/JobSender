@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+dist/
+JobSender.exe
+Checks/
+Previews/
+Roles/
+*.eml
+*.user
+*.suo

@@ -1,0 +1,111 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JobSender.App.ViewModels"
+             xmlns:views="using:JobSender.App.Views"
+             x:Class="JobSender.App.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+      <views:DashboardView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:RolesViewModel}">
+      <views:RolesView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SendViewModel}">
+      <views:SendView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+      <views:HistoryView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+      <views:SettingsView />
+    </DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="AppFont">avares://Avalonia.Fonts.Inter/Assets#Inter</FontFamily>
+      <FontFamily x:Key="MonoFont">Cascadia Mono,Consolas,DejaVu Sans Mono,monospace</FontFamily>
+
+      <!-- Accent (also recolours Fluent controls that rely on SystemAccentColor) -->
+      <Color x:Key="SystemAccentColor">#00E5FF</Color>
+      <Color x:Key="SystemAccentColorDark1">#00C2D6</Color>
+      <Color x:Key="SystemAccentColorDark2">#009CB0</Color>
+      <Color x:Key="SystemAccentColorDark3">#007385</Color>
+      <Color x:Key="SystemAccentColorLight1">#33EAFF</Color>
+      <Color x:Key="SystemAccentColorLight2">#66F0FF</Color>
+      <Color x:Key="SystemAccentColorLight3">#99F5FF</Color>
+
+      <!-- Palette -->
+      <SolidColorBrush x:Key="BgDeep" Color="#050D1A" />
+      <SolidColorBrush x:Key="BgPanel" Color="#081627" />
+      <SolidColorBrush x:Key="BgCard" Color="#0C1F36" />
+      <SolidColorBrush x:Key="BgInput" Color="#081829" />
+      <SolidColorBrush x:Key="BgElevated" Color="#122B47" />
+      <SolidColorBrush x:Key="BorderSoft" Color="#15304D" />
+      <SolidColorBrush x:Key="Border" Color="#1B3E60" />
+      <SolidColorBrush x:Key="TextPrimary" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="TextSecondary" Color="#9AB4CE" />
+      <SolidColorBrush x:Key="TextMuted" Color="#6484A3" />
+      <SolidColorBrush x:Key="Cyan" Color="#00E5FF" />
+      <SolidColorBrush x:Key="CyanSoft" Color="#7DF1FF" />
+      <SolidColorBrush x:Key="Neon" Color="#39FF14" />
+      <SolidColorBrush x:Key="Amber" Color="#FFB020" />
+      <SolidColorBrush x:Key="Danger" Color="#FF5C7A" />
+
+      <!-- Fluent TextBox resource overrides -->
+      <SolidColorBrush x:Key="TextControlBackground" Color="#081829" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#0A1E33" />
+      <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#0A1E33" />
+      <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#0A1626" />
+      <SolidColorBrush x:Key="TextControlForeground" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#6484A3" />
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="#1D4164" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#2B5E85" />
+      <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#00E5FF" />
+      <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#132A42" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#6484A3" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#7C9AB8" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#7C9AB8" />
+      <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#5500E5FF" />
+
+      <!-- Fluent ComboBox resource overrides -->
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="#081829" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#0C2239" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#0C2239" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#0C2239" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#0A1626" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#1D4164" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#2B5E85" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#00E5FF" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushFocused" Color="#00E5FF" />
+      <SolidColorBrush x:Key="ComboBoxForeground" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="ComboBoxForegroundPointerOver" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="ComboBoxForegroundPressed" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="ComboBoxForegroundFocused" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#0C1F36" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#2B5E85" />
+      <SolidColorBrush x:Key="ComboBoxDropDownForeground" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="#7DF1FF" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#12344F" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#12344F" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#184462" />
+      <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#184462" />
+      <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver" Color="#E8F4FF" />
+      <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="#E8F4FF" />
+
+      <!-- Fluent ProgressBar -->
+      <SolidColorBrush x:Key="ProgressBarTrackFill" Color="#0F2740" />
+      <SolidColorBrush x:Key="ProgressBarForeground" Color="#00E5FF" />
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://JobSender.App/Themes/Theme.axaml" />
+  </Application.Styles>
+</Application>

@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:JobSender.App.ViewModels"
+             x:Class="JobSender.App.Views.MainView"
+             x:DataType="vm:MainWindowViewModel">
+  <Grid Name="RootGrid" RowDefinitions="Auto,*" ColumnDefinitions="246,*">
+    <!-- Desktop sidebar -->
+    <Border Name="Sidebar" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Classes="sidebar">
+      <Grid RowDefinitions="Auto,*,Auto" Margin="18,24,18,18">
+        <!-- Brand -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="2,0,0,28">
+          <Border Width="40" Height="40" CornerRadius="12" Background="{StaticResource Cyan}" BoxShadow="0 0 22 0 #6600E5FF">
+            <Viewbox Width="20" Height="20">
+              <Path Data="M21,3 L3,10.5 L10,13.5 L13,21 Z M10,13.5 L21,3"
+                    Stroke="#04131F" StrokeThickness="2" Fill="Transparent"
+                    StrokeLineCap="Round" StrokeJoin="Round" />
+            </Viewbox>
+          </Border>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="JobSender" FontSize="18" FontWeight="Bold" />
+            <TextBlock Text="APPLY SMARTER" FontSize="9" Foreground="{StaticResource Cyan}" LetterSpacing="1.6" FontWeight="SemiBold" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Navigation -->
+        <ListBox Grid.Row="1" Classes="nav" ItemsSource="{Binding Sections}"
+                 SelectedItem="{Binding SelectedSection, Mode=TwoWay}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:NavItem">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Viewbox Width="18" Height="18">
+                  <Path Data="{Binding Icon}" Stroke="#00E5FF" StrokeThickness="1.8" Fill="Transparent"
+                        StrokeLineCap="Round" StrokeJoin="Round" />
+                </Viewbox>
+                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Medium" Foreground="#E8F4FF" VerticalAlignment="Center" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Account summary -->
+        <Border Grid.Row="2" CornerRadius="14" Padding="14" Background="#0B1E34" BorderBrush="#1B3E60" BorderThickness="1">
+          <StackPanel Spacing="5">
+            <TextBlock Text="{Binding ProfileName}" FontWeight="SemiBold" FontSize="13" Foreground="#E8F4FF" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding ProfileEmail}" FontSize="11" Foreground="#9AB4CE" TextTrimming="CharacterEllipsis" />
+            <Border Height="1" Background="#1B3E60" Margin="0,5" />
+            <TextBlock Text="{Binding PlanText}" FontSize="11" Foreground="#7DF1FF" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Compact / mobile top navigation (shown when the window is narrow or on phones) -->
+    <Border Name="MobileTopBar" Grid.Row="0" Grid.Column="1" IsVisible="False"
+            Background="#081829" BorderBrush="#14304E" BorderThickness="0,0,0,1" Padding="14,10,14,6">
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Border Width="30" Height="30" CornerRadius="9" Background="{StaticResource Cyan}" BoxShadow="0 0 14 0 #5500E5FF">
+            <Viewbox Width="15" Height="15">
+              <Path Data="M21,3 L3,10.5 L10,13.5 L13,21 Z M10,13.5 L21,3"
+                    Stroke="#04131F" StrokeThickness="2" Fill="Transparent" StrokeLineCap="Round" StrokeJoin="Round" />
+            </Viewbox>
+          </Border>
+          <TextBlock Grid.Column="1" Text="JobSender" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0" />
+          <TextBlock Grid.Column="2" Text="{Binding ProfileName}" FontSize="11" Foreground="{StaticResource TextSecondary}"
+                     VerticalAlignment="Center" MaxWidth="140" TextTrimming="CharacterEllipsis" />
+        </Grid>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+          <ListBox Classes="navMobile" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection, Mode=TwoWay}">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:NavItem">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Viewbox Width="15" Height="15">
+                    <Path Data="{Binding Icon}" Stroke="#00E5FF" StrokeThickness="1.8" Fill="Transparent"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Viewbox>
+                  <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Medium" Foreground="#E8F4FF" VerticalAlignment="Center" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </ScrollViewer>
+      </StackPanel>
+    </Border>
+
+    <ContentControl Name="PageHost" Grid.Row="1" Grid.Column="1" Content="{Binding SelectedSection.Content}" />
+  </Grid>
+</UserControl>
